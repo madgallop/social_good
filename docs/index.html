@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who Gets Covered? Flood Response Equity in NYC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Serif:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<link href="style.css" rel="stylesheet">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Civic Analytics · NYCEM + DEP · Mengjing · Yifan · Madeleine</p>
+    <h1>Who gets covered when NYC floods?</h1>
+    <p class="lede">How do NYC's flood-response resources line up with neighborhood flood vulnerability and socioeconomic need?
+      We compare <span data-k="n_centers"></span> NYCEM hurricane evacuation centers, DEP green infrastructure, FloodNet sensors and
+      <span data-k="n_311"></span> 311 flood complaints (<span data-k="years"></span>) across <span data-k="n_tracts"></span> census tracts.</p>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+
+<nav class="toc"><div class="wrap">
+  <a href="#map">Map</a><a href="#vulnerable">1 · Vulnerability</a><a href="#coverage">2 · Coverage</a>
+  <a href="#income">3 · Income</a><a href="#cases">Case studies</a><a href="#siting">Where to add</a><a href="#methods">Methods &amp; limits</a>
+</div></nav>
+
+<section id="map" class="mapsec">
+  <aside class="panel">
+    <h2>Explore the tracts</h2>
+    <div class="layers" id="layers"></div>
+    <p class="layer-desc" id="layerDesc"></p>
+    <div class="legend" id="legend"></div>
+    <div class="toggles">
+      <label><input type="checkbox" id="tgCenters" checked> <span class="sw sw-center"></span>Evacuation centers</label>
+      <label><input type="checkbox" id="tgBuffers"> <span class="sw sw-buffer"></span>1-mile walk-shed</label>
+      <label><input type="checkbox" id="tgHV"> <span class="sw sw-hv"></span>Outline high-vulnerability tracts</label>
+      <label><input type="checkbox" id="tgProp"> <span class="sw sw-prop"></span>Proposed new centers</label>
+    </div>
+    <div class="readout" id="readout"><span class="muted">Hover a tract for details.</span></div>
+  </aside>
+  <div id="mapEl"></div>
+</section>
+
+<main class="wrap">
+  <section id="vulnerable">
+    <p class="num">01</p>
+    <h2>Where are the flood-vulnerable neighborhoods, and where do impacts concentrate?</h2>
+    <div class="cols">
+      <div>
+        <p>Flooding in NYC comes two ways: <b>coastal surge</b> (Sandy, 2012) along the Rockaways, southern Brooklyn and Staten Island's east shore,
+        and <b>cloudburst stormwater</b> (Ida, 2021) that overwhelms sewers inland and backs up into basements. The city's Flood Vulnerability Index
+        only scores the first, so we built a composite: the average percentile of (a) the 2050s coastal FVI, (b) 311 flood complaints per 1,000 residents per year,
+        and (c) FSHRI social susceptibility. The top quartile is our <b>high-vulnerability</b> group.</p>
+        <p>311 complaints spike on storm days. The largest single day was <span data-k="storm0"></span>.
+        Those spikes are our event windows for the case studies.</p>
+      </div>
+      <figure><figcaption>311 flood complaints per month, by type</figcaption><div id="chartTimeline" class="chart"></div></figure>
+    </div>
+  </section>
+
+  <section id="coverage">
+    <p class="num">02</p>
+    <h2>Do evacuation centers sit where vulnerability is highest?</h2>
+    <div class="cols">
+      <div>
+        <p><b>No.</b> Only <span class="hl" data-k="cov_hv"></span> of residents in high-vulnerability tracts live within a mile of an evacuation center,
+          compared with <span class="hl2" data-k="cov_lv"></span> in low-vulnerability tracts. The median high-vulnerability tract is
+          <span data-k="mi_hv"></span> mi from a center, compared with <span data-k="mi_lv"></span> mi for low-vulnerability tracts.</p>
+        <p class="note">Part of this is by design: NYCEM puts centers <i>outside</i> evacuation zones so they stay dry. The equity question is whether
+          residents of zones 1–6 can actually get there. Only <span data-k="cov_zone"></span> of them live within a mile, which matters most for
+          people without cars, older adults and people with disabilities.</p>
+      </div>
+      <figure><figcaption>% of residents within 1 mile of an evacuation center</figcaption><div id="chartCoverage" class="chart"></div></figure>
+    </div>
+  </section>
+
+  <section id="income">
+    <p class="num">03</p>
+    <h2>Do low-income neighborhoods get equal access?</h2>
+    <div class="cols">
+      <div>
+        <p>The income story is <b>mixed</b>, and it doesn't match what we expected going in. Lowest-income tracts are actually <i>closer</i> to centers
+          (<span data-k="cov_q1"></span> within a mile, compared with <span data-k="cov_q4"></span> for the highest-income tracts), because centers are mostly public schools in
+          dense neighborhoods. Their 311 tickets also close faster.</p>
+        <p>But the inequity shows up where income and flood risk <b>overlap</b>. In the <span data-k="n_double"></span> tracts that are both high-vulnerability
+          and lowest-income (<span data-k="pop_double"></span> residents), only <span class="hl" data-k="cov_double"></span> are within a mile of a center.
+          Higher-income tracts also file <span data-k="ratio311"></span>× more flood complaints per capita, which likely says as much about who reports
+          (homeowners with basements) as about who floods.</p>
+      </div>
+      <figure><figcaption>Need vs. resources by tract. Points above the line are under-served, colored by income quartile.</figcaption><div id="chartScatter" class="chart"></div></figure>
+    </div>
+    <div class="tablewrap"><table id="cmpTable"></table></div>
+  </section>
+
+  <section id="cases">
+    <p class="num">04</p>
+    <h2>Case studies: the largest need-resource gaps</h2>
+    <p>Neighborhoods ranked by population-weighted gap, where need is vulnerability + poverty + renters and resources are center proximity + green infrastructure + sensors.
+      We picked two coastal cases and the top inland, stormwater-driven case.</p>
+    <div class="cards" id="caseCards"></div>
+  </section>
+
+  <section id="siting">
+    <p class="num">05</p>
+    <h2>Where should new centers go?</h2>
+    <div class="cols">
+      <div>
+        <p>A greedy maximal-coverage model chooses sites one at a time, each time picking the high-vulnerability tract whose 1-mile walk-shed reaches the most
+          high-vulnerability residents who aren't yet covered. Adding just <b>5 sites</b> raises coverage of high-vulnerability residents from
+          <span class="hl" data-k="site_before"></span> to <span class="hl2" data-k="site_after"></span>.</p>
+        <p class="note">Real siting needs an existing public building (a school or community center) outside the surge zone. Treat these as search areas, not addresses.</p>
+      </div>
+      <ol class="proposals" id="propList"></ol>
+    </div>
+  </section>
+
+  <section id="methods">
+    <p class="num">06</p>
+    <h2>Methods &amp; limitations</h2>
+    <div class="cols3">
+      <div><h3>Data</h3><ul>
+        <li>NYC Flood Vulnerability Index (mrjc-v9pm)</li><li>NYCEM Hurricane Evacuation Centers &amp; Zones</li>
+        <li>311 DEP sewer/flooding complaints, 2020–2026</li><li>DEP Green Infrastructure, FloodNet sensors</li><li>ACS 2020–24 5-yr (income, poverty, tenure, age)</li></ul></div>
+      <div><h3>Method</h3><ul>
+        <li>Unit: 2020 census tract; points joined by spatial join (EPSG:2263)</li>
+        <li>Quartiles of composite vulnerability, income, renters, 65+</li>
+        <li>Coverage = tract representative point ≤ 1 mi (straight-line) from a center</li>
+        <li>Mann–Whitney U tests between quartile groups</li><li>Greedy maximal-coverage siting</li></ul></div>
+      <div><h3>Limitations</h3><ul>
+        <li>Proximity ≠ use: we don't know who actually goes to centers, or their capacity</li>
+        <li>Straight-line distance, not transit or walking network</li>
+        <li>311 reflects reporting behavior, and lower-income areas may under-report</li>
+        <li>Evacuation centers are a hurricane resource, and NYC has no cloudburst-shelter layer</li>
+        <li>Rent burden not yet in our ACS pull, so renter share is the proxy</li></ul></div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">Data: NYC Open Data, US Census ACS. Basemap © CARTO, © OpenStreetMap contributors. Built for the Civic Analytics practicum, Fall 2026.</div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="https://cdn.jsdelivr.net/npm/@observablehq/plot@0.6"></script>
+<script src="https://cdn.jsdelivr.net/npm/@turf/turf@7/turf.min.js"></script>
+<script src="data/bundle.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
