@@ -1,34 +1,38 @@
 # Madeleine: Analysis + Website (~6.5 min)
-Numbers come from docs/data/summary.json. Rerun the script if the data changes.
+Scope: NYCEM evacuation centers + zones, NYC Flood Vulnerability Index, Census ACS. 311/DEP = future work.
+Numbers are from docs/data/summary.json. If you run acs_extra.py (rent burden), rerun the build and recheck the income/rent numbers.
 
-**0:00 How we framed it (45s)**
-- Unit: 2,228 census tracts. Joined FVI, 311 flood complaints (2020–26), NYCEM centers/zones, DEP green infra, FloodNet sensors, ACS.
-- FVI only covers *coastal* flooding, but Ida-style cloudbursts cause most sewer backups. So "flood vulnerability" here is a composite: coastal FVI 2050s + 311 complaints per capita + FSHRI social score. Top quartile = high vulnerability.
-- Coverage = within 1 mile (straight line) of an evacuation center.
+**0:00 Question + approach (45s)**
+- Do NYCEM's 60 hurricane evacuation centers line up with tracts that have high FVI and lots of low-income, rent-burdened households?
+- Unit: 2,228 census tracts. "High FVI" = 2050s storm-surge/tidal FVI classes 4–5 (219 tracts, ~898k people). Comparison = tracts with no flood exposure, and income/rent quartiles.
+- Coverage = within 1 mile (straight line) of a center.
 
-**0:45 Map demo (1.5 min)**: on the site
-- Flood vulnerability layer: southern Brooklyn, the Rockaways, SE Queens, Staten Island east shore, plus inland Queens.
-- Turn on centers + 1-mile walk-shed. Centers cluster in the dense inland core.
-- Gap layer: red = need outruns resources.
+**0:45 Map demo (1.5 min)**
+- FVI layer: southern Brooklyn, the Rockaways and Jamaica Bay, East Harlem/LES, the Bronx shore, Staten Island's east shore.
+- Turn on evacuation zones + centers + 1-mile radius: centers sit just outside the zones, mostly in the inland core.
+- Switch to the gap layer: red = farther from a center than need suggests.
 
-**2:15 Finding 1: vulnerability vs. coverage (1 min)**
-- 30.7% of high-vulnerability residents are within 1 mi of a center, compared with 75.3% of low-vulnerability residents. Median distance 1.40 mi vs 0.65 mi (Mann-Whitney p < 0.001).
-- Only 35.8% of evacuation-zone residents are within a mile.
-- Caveat for planners: centers are *meant* to be outside zones. The equity issue is getting there without a car or with limited mobility.
+**2:15 Finding 1: vulnerability (1 min)**
+- 16.3% of High-FVI residents are within 1 mile of a center, compared with 68.0% of residents with no flood exposure.
+- Median distance 2.26 mi vs 0.78 mi (Mann-Whitney p < 0.001). 57% of High-FVI tracts are more than 2 mi away.
+- Brooklyn has the most High-FVI residents (~382k), and only 1.9% of them are within a mile.
+- Planner caveat: NYCEM puts centers outside the zones on purpose. The issue is getting there.
 
-**3:15 Finding 2: income (1 min)**, the surprise
-- Lowest-income tracts are *closer* (64.9% vs 52.9% for highest-income) and their 311 tickets close faster (3.0 vs 4.1 hrs).
-- But where high vulnerability and low income overlap (101 tracts, ~394k people), only 38.5% are covered.
-- High-income tracts file about 2× the flood complaints per capita. That's likely reporting bias (homeowners, basements), so 311 undercounts need in poorer areas.
+**3:15 Finding 2: income + rent (1 min)**: the surprise
+- Proximity does not disadvantage low-income tracts. Lowest-income tracts are within a mile 64.9% of the time, compared with 52.9% for the highest-income ones, because centers are schools in dense neighborhoods.
+- Among flood-exposed tracts, distance doesn't track income (ρ ≈ 0).
+- It compounds at the overlap: High FVI + below-median income (~553k people) → only 20.7% covered, and these are the households least likely to have a car.
 
-**4:15 Case studies (1 min)**: click the cards
-- Brighton Beach: coastal, low income, ~2.7 mi to a center. Largest gap.
-- Far Rockaway–Bayswater: median 7.5 mi. Peninsula, one bridge.
-- Melrose (Bronx): inland. Close to a center but almost no green infrastructure or sensors, so the gap is in stormwater resources.
+**4:15 Case studies (45s)**: click the cards
+- Spring Creek–Starrett City (Brooklyn, zone 2): median income ~$38k, 88% renters, 2.5 mi away.
+- Rockaway Beach–Arverne–Edgemere (zone 1): median 7.7 mi.
+- East Harlem South (zone 1): 93% renters, ~$39k income. The highest need in Manhattan.
 
-**5:15 Where to add centers (45s)**
-- Greedy max-coverage model: 5 new sites (Sheepshead Bay/Manhattan Beach, Gravesend S, Flatlands, Far Rockaway, Howard Beach) raise high-vulnerability coverage from 31% to 51% (+369k people).
-- These are search areas. Each needs a real public building outside the surge zone.
+**5:00 Siting (1 min)**
+- Greedy max-coverage, using only dry sites outside the zones (NYCEM's own rule): 5 new centers → coverage goes from 16% to 32%.
+- Ceiling: even unlimited dry sites reach only ~44%. Most High-FVI residents live too deep in the zones.
+- So the real equity lever is **transportation**: evacuation buses, paratransit, and pre-registration for people who need help.
 
-**6:00 Limits → hand off (30s)**
-- Proximity isn't use or capacity. Distances are straight-line, not transit. 311 reporting bias. NYC has no cloudburst-shelter layer to compare against. Rent burden is pending the ACS pull.
+**6:00 Future work + limits (30s) → hand off**
+- 71% of 311 flood complaints come from tracts with no FVI exposure. Cloudburst flooding (Ida) is a different, DEP-led problem with no shelter layer. That's the next phase.
+- Limits: proximity ≠ use or capacity; straight-line distance; 1 mile is our benchmark, not NYCEM's.

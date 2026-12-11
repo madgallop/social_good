@@ -26,9 +26,12 @@ Open `flood_equity.ipynb` from this folder and run the cells top to bottom. The 
 - Evacuation centers are a hurricane resource. Most sewer backups and street flooding come from cloudbursts, which have no matching NYCEM site layer.
 
 ## Coverage analysis + website (added Dec 11)
+**Scope:** the core analysis uses only NYCEM (evacuation centers + zones), the Flood Vulnerability Index and Census ACS.
+311 / DEP / FloodNet data appear only in the website's *Suggested future work* section.
+
 ```
-analysis/build_dashboard_data.py   # research-question analysis -> docs/data/*  (run after the notebook)
-analysis/acs_extra.py              # optional: rent burden, no-car, disability from Census API (needs CENSUS_API_KEY env var)
+analysis/build_dashboard_data.py   # NYCEM-only research-question analysis -> docs/data/*  (run after the notebook)
+analysis/acs_extra.py              # rent burden (needed for the 'rent-burdened' part of the question), no-car, disability from Census API (needs CENSUS_API_KEY env var)
 docs/                              # the website (index.html, style.css, app.js, data/)
 ```
 **Run:** `pip install geopandas scipy` then `python analysis/build_dashboard_data.py` from this folder.
