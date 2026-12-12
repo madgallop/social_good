@@ -23,7 +23,7 @@
 
 <nav class="toc"><div class="wrap">
   <a href="#map">Map</a><a href="#vulnerable">1 · Vulnerability</a><a href="#coverage">2 · Coverage</a>
-  <a href="#income">3 · Income &amp; rent</a><a href="#cases">4 · Case studies</a><a href="#siting">5 · Siting</a><a href="#future">Future work</a><a href="#methods">Methods</a>
+  <a href="#income">3 · Income &amp; rent</a><a href="#cases">4 · Case studies</a><a href="#siting">5 · Siting</a><a href="#methods">Methods</a>
 </div></nav>
 
 <section id="map" class="mapsec">
@@ -85,8 +85,12 @@
         <p><b>Not on proximity alone.</b> Citywide, the lowest-income tracts are actually <i>closer</i> to centers (<span data-k="cov_q1"></span> within a mile,
           compared with <span data-k="cov_q4"></span> for the highest-income tracts), because most centers are public schools in dense, renter-heavy neighborhoods.
           Even among flood-exposed tracts, distance barely tracks income (Spearman ρ = <span data-k="rho_inc_ex"></span>).</p>
+        <p>Rent burden shows the same pattern. Citywide, the most and least rent-burdened tracts are about equally close to centers
+          (median <span data-k="mi_rb_hi"></span> vs <span data-k="mi_rb_lo"></span> mi, p = <span data-k="p_rb"></span>).</p>
         <p>The disadvantage comes from <b>flood exposure</b>, and it compounds where need overlaps. In High-FVI tracts with below-median income
-          (<span data-k="pop_hvlow"></span> residents), only <span class="hl" data-k="cov_hvlow"></span> are within a mile. These are also the households least likely to own a car.</p>
+          (<span data-k="pop_hvlow"></span> residents), only <span class="hl" data-k="cov_hvlow"></span> are within a mile, and
+          <span data-k="car_hvlow"></span> of households there have no car (<span data-k="car_all"></span> citywide). In High-FVI tracts with above-median rent burden,
+          only <span class="hl" data-k="cov_hvrb"></span> are within a mile.</p>
       </div>
       <figure><figcaption>Flood-exposed tracts: distance to nearest center vs. median income</figcaption><div id="chartScatter" class="chart"></div></figure>
     </div>
@@ -116,23 +120,8 @@
     </div>
   </section>
 
-  <section id="future">
-    <p class="num">06</p>
-    <h2>Suggested future work: the cloudburst gap</h2>
-    <div class="cols">
-      <div>
-        <p>Evacuation centers are a <b>coastal-surge</b> resource. But NYC's most frequent flooding now comes from <b>cloudbursts</b>: intense rain that overwhelms
-          sewers, as in Hurricane Ida (Sept 2021) and the Sept 29, 2023 storm. Of <span data-k="n_311"></span> 311 flood complaints (2020–2026),
-          <span class="hl" data-k="pct311_nofvi"></span> come from tracts with <i>no</i> FVI exposure, and <span data-k="pct311_outz"></span> come from outside any evacuation zone.</p>
-        <p>A next phase should bring in <b>DEP</b> data (311 sewer-backup complaints, green infrastructure, the Stormwater Flood Maps) and <b>FloodNet</b> sensors, and ask:
-          who is protected from flooding that evacuation planning doesn't cover, especially basement-apartment residents?</p>
-      </div>
-      <figure><figcaption>311 flood complaints per month, by type (DEP)</figcaption><div id="chartTimeline" class="chart"></div></figure>
-    </div>
-  </section>
-
   <section id="methods">
-    <p class="num">07</p>
+    <p class="num">06</p>
     <h2>Methods &amp; limitations</h2>
     <div class="cols3">
       <div><h3>Data</h3><ul>

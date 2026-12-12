@@ -27,7 +27,7 @@ const LAYERS = () => [
 .then(D => {
   tracts = D.tracts; S = D.summary; window._prop = D.prop;
   fillText(); buildStats(); buildMap(D);
-  chartBoro(); chartCoverage(); chartScatter(); buildTable(); buildCases(); buildProposals(); chartTimeline();
+  chartBoro(); chartCoverage(); chartScatter(); buildTable(); buildCases(); buildProposals();
 }).catch(e => {
   console.error(e);
   document.body.insertAdjacentHTML("afterbegin", `<div style="padding:14px;background:#fff3cd;font-family:monospace">Couldn't load data: ${e}</div>`);
@@ -37,17 +37,20 @@ const LAYERS = () => [
 const grp = name => S.comparison.find(d => d.group.startsWith(name));
 function fillText() {
   const hv = grp("High FVI (classes"), none = grp("No flood"), ex = grp("Any flood"), q1 = grp("Lowest-income"), q4 = grp("Highest-income"),
-        hvl = grp("High FVI + below"), bk = S.hv_by_boro.find(b => b.boroname === "Brooklyn"), F = S.future;
+        hvl = grp("High FVI + below"), bk = S.hv_by_boro.find(b => b.boroname === "Brooklyn");
   const k = {
     n_centers: S.n_centers, n_tracts: fmtInt(S.n_tracts), rent_word: S.rent_short.toLowerCase().replace("renters", "renter"),
     n_exposed: fmtInt(ex.tracts), n_hv: hv.tracts, pop_hv: fmtInt(hv.pop),
     cov_hv: hv.pct_pop_within_1mi + "%", cov_none: none.pct_pop_within_1mi + "%", mi_hv: hv.median_mi_to_center, mi_none: none.median_mi_to_center,
     over2_hv: Math.round(hv.pct_tracts_over_2mi) + "%", cov_bk: bk.pct_within_1mi + "%",
     cov_q1: q1.pct_pop_within_1mi + "%", cov_q4: q4.pct_pop_within_1mi + "%", rho_inc_ex: S.spearman_exposed.income.toFixed(2),
+    mi_rb_hi: grp("Most r").median_mi_to_center, mi_rb_lo: grp("Least r").median_mi_to_center,
+    p_rb: S.tests[2].p < 0.001 ? "< 0.001" : S.tests[2].p.toFixed(2),
+    cov_hvrb: grp("High FVI + above").pct_pop_within_1mi + "%",
+    car_hvlow: hvl.pct_no_vehicle != null ? hvl.pct_no_vehicle + "%" : "–", car_all: grp("All NYC").pct_no_vehicle != null ? grp("All NYC").pct_no_vehicle + "%" : "–",
     pop_hvlow: fmtInt(hvl.pop), cov_hvlow: hvl.pct_pop_within_1mi + "%",
     site_before: fmtPct(S.siting.hv_pop_covered_now / S.siting.hv_pop), site_after: fmtPct(S.siting.hv_pop_covered_after / S.siting.hv_pop),
     site_max: fmtPct(S.siting.hv_pop_max_coverable / S.siting.hv_pop),
-    n_311: fmtInt(F.n_311), pct311_nofvi: F.pct_311_no_fvi + "%", pct311_outz: F.pct_311_outside_zones + "%",
     sens80: S.sensitivity.fvi80_high_pct_within_1mi + "%",
   };
   document.querySelectorAll("[data-k]").forEach(el => (el.textContent = k[el.dataset.k] ?? "–"));
@@ -209,10 +212,13 @@ function buildTable() {
     S.comparison.map(r => `<tr class="${r.group.startsWith("High FVI") ? "key" : ""}">${cols.map(([k]) => `<td>${f(k, r[k])}</td>`).join("")}</tr>`).join("")}</tbody>`;
 }
 function buildCases() {
+  // short context per case study (update if the top cases change after a rerun)
   const blurb = {
-    "Spring Creek-Starrett City": "Starrett City is one of the largest subsidized housing complexes in the US. It sits on Jamaica Bay in zone 2, and its residents are mostly low-income renters.",
-    "Rockaway Beach-Arverne-Edgemere": "A zone-1 peninsula that was devastated by Sandy, with the highest FVI in the city. The nearest center is across the bay.",
-    "East Harlem (South)": "Waterfront public housing in zone 1, with very high renter and poverty rates. It's close to centers in absolute terms, but need is the highest in Manhattan.",
+    "Brighton Beach": "A zone-1 neighborhood on the Coney Island shore with the highest FVI class. Many residents are older adults, and most households have no car. The nearest center is nearly 3 miles inland.",
+    "Rockaway Beach-Arverne-Edgemere": "A zone-1 peninsula that was devastated by Sandy, with some of the highest FVI scores in the city. The nearest center is across Jamaica Bay, more than 7 miles away.",
+    "Throgs Neck-Schuylerville": "A Bronx waterfront neighborhood in zones 1–2. Incomes are higher and most households own cars, so its gap comes mainly from distance and rent burden rather than poverty.",
+    "Spring Creek-Starrett City": "Starrett City is one of the largest subsidized housing complexes in the US. It sits on Jamaica Bay in zone 2, and its residents are mostly low-income.",
+    "East Harlem (South)": "Waterfront public housing in zone 1, with very high poverty rates.",
   };
   document.getElementById("caseCards").innerHTML = S.cases.map(c => `<div class="card" data-nta="${c.ntaname}">
     <div class="type">${c.boroname} · evac zone ${c.zone ?? "–"}</div><h3>${c.ntaname}</h3>
@@ -235,18 +241,5 @@ function buildProposals() {
       const feat = window._prop.features.find(x => x.properties.rank === f.rank);
       if (feat) map.flyTo({ center: feat.geometry.coordinates, zoom: 12.5 });
     }, 450);
-  }));
-}
-function chartTimeline() {
-  const m = S.future.monthly, kinds = Object.keys(m).filter(k => k !== "months");
-  const data = m.months.flatMap((mm, i) => kinds.map(k => ({ date: new Date(mm + "-01T12:00"), kind: k, n: m[k][i] })));
-  document.getElementById("chartTimeline").append(Plot.plot({
-    width: W("chartTimeline"), height: 260, marginLeft: 44, style: { fontSize: "11px" },
-    color: { legend: true, domain: ["Sewer Backup", "Catch Basin Clogged/Flooding", "Street Flooding", "Manhole Overflow", "Highway Flooding"],
-      range: [BLUE, "#7fa9cf", "#2a9d8f", GOLD, "#c7cdd4"] },
-    y: { label: "complaints / month", grid: true }, x: { label: null },
-    marks: [Plot.areaY(data, { x: "date", y: "n", fill: "kind", curve: "step" }),
-      Plot.text([{ d: new Date("2021-09-01"), t: "Ida" }, { d: new Date("2023-09-01"), t: "Sep 29" }], { x: "d", frameAnchor: "top", text: "t", dy: 6, fill: INK, fontWeight: 500 }),
-      Plot.ruleY([0])],
   }));
 }

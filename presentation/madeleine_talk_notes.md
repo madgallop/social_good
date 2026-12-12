@@ -1,6 +1,6 @@
 # Madeleine: Analysis + Website (~6.5 min)
-Scope: NYCEM evacuation centers + zones, NYC Flood Vulnerability Index, Census ACS. 311/DEP = future work.
-Numbers are from docs/data/summary.json. If you run acs_extra.py (rent burden), rerun the build and recheck the income/rent numbers.
+Scope: NYCEM evacuation centers + zones, NYC Flood Vulnerability Index, Census ACS 2020–24 (incl. rent burden). No DEP data.
+Numbers are from docs/data/summary.json.
 
 **0:00 Question + approach (45s)**
 - Do NYCEM's 60 hurricane evacuation centers line up with tracts that have high FVI and lots of low-income, rent-burdened households?
@@ -21,12 +21,14 @@ Numbers are from docs/data/summary.json. If you run acs_extra.py (rent burden), 
 **3:15 Finding 2: income + rent (1 min)**: the surprise
 - Proximity does not disadvantage low-income tracts. Lowest-income tracts are within a mile 64.9% of the time, compared with 52.9% for the highest-income ones, because centers are schools in dense neighborhoods.
 - Among flood-exposed tracts, distance doesn't track income (ρ ≈ 0).
-- It compounds at the overlap: High FVI + below-median income (~553k people) → only 20.7% covered, and these are the households least likely to have a car.
+- Rent burden: no citywide difference (median 0.94 vs 0.96 mi for most vs least rent-burdened, p = 0.48).
+- It compounds at the overlap: High FVI + below-median income (~553k people) → only 20.7% covered, and 58% of those households have no car (53% citywide).
+- High FVI + above-median rent burden → only 15.8% covered (median 2.34 mi).
 
 **4:15 Case studies (45s)**: click the cards
-- Spring Creek–Starrett City (Brooklyn, zone 2): median income ~$38k, 88% renters, 2.5 mi away.
-- Rockaway Beach–Arverne–Edgemere (zone 1): median 7.7 mi.
-- East Harlem South (zone 1): 93% renters, ~$39k income. The highest need in Manhattan.
+- Brighton Beach (Brooklyn, zone 1, FVI 5): many older adults, ~63% car-free, ~2.7 mi to a center. Biggest gap.
+- Rockaway Beach–Arverne–Edgemere (Queens, zone 1): median 7.7 mi, across Jamaica Bay.
+- Throgs Neck–Schuylerville (Bronx): higher income and mostly car-owning. Its gap is distance + rent burden, a reminder that the gap score isn't just poverty.
 
 **5:00 Siting (1 min)**
 - Greedy max-coverage, using only dry sites outside the zones (NYCEM's own rule): 5 new centers → coverage goes from 16% to 32%.
@@ -34,5 +36,5 @@ Numbers are from docs/data/summary.json. If you run acs_extra.py (rent burden), 
 - So the real equity lever is **transportation**: evacuation buses, paratransit, and pre-registration for people who need help.
 
 **6:00 Future work + limits (30s) → hand off**
-- 71% of 311 flood complaints come from tracts with no FVI exposure. Cloudburst flooding (Ida) is a different, DEP-led problem with no shelter layer. That's the next phase.
+- Next phase: inland cloudburst flooding (like Ida), which the FVI doesn't score.
 - Limits: proximity ≠ use or capacity; straight-line distance; 1 mile is our benchmark, not NYCEM's.
