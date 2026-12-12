@@ -104,13 +104,14 @@
       <div>
         <p><b>No. The gap is large.</b> Only <span class="hl" data-k="cov_hv"></span> of High-FVI residents live within a mile of an evacuation center,
           compared with <span class="hl2" data-k="cov_none"></span> of residents with no flood exposure. The median High-FVI tract is <span data-k="mi_hv"></span> mi
-          from the nearest center, compared with <span data-k="mi_none"></span> mi (Mann–Whitney p &lt; 0.001). <span data-k="over2_hv"></span> of High-FVI tracts are more than 2 miles away.</p>
+          from the nearest center, compared with <span data-k="mi_none"></span> mi. <span data-k="over2_hv"></span> of High-FVI tracts are more than 2 miles away.</p>
         <p>In Brooklyn, home to the most High-FVI residents, only <span class="hl" data-k="cov_bk"></span> are within a mile.</p>
         <p>This is partly by design: NYCEM puts centers <i>outside</i> evacuation zones so they stay dry and usable. So distance alone isn't
           a failure. The question is how residents without a car, older adults and people with disabilities get there.</p>
       </div>
       <figure><figcaption>% of residents within 1 mile of an evacuation center</figcaption><div id="chartCoverage" class="chart"></div></figure>
     </div>
+    <figure class="wide"><figcaption>Distance to the nearest evacuation center, by flood exposure (each box = middle half of tracts; line = median)</figcaption><div id="chartBox" class="chart"></div></figure>
   </section>
 
   <section id="income">
@@ -119,9 +120,9 @@
       <div>
         <p><b>Not on proximity alone.</b> Citywide, the lowest-income tracts are actually <i>closer</i> to centers (<span data-k="cov_q1"></span> within a mile,
           compared with <span data-k="cov_q4"></span> for the highest-income tracts), because most centers are public schools in dense, renter-heavy neighborhoods.
-          Even among flood-exposed tracts, distance barely tracks income (Spearman ρ = <span data-k="rho_inc_ex"></span>).</p>
+          Across all tracts, distance to a center is correlated with flood vulnerability (r = <span data-k="r_fvi"></span>) but not with income (r = <span data-k="r_inc"></span>) or rent burden (r = <span data-k="r_rent"></span>).</p>
         <p>Rent burden shows the same pattern. Citywide, the most and least rent-burdened tracts are about equally close to centers
-          (median <span data-k="mi_rb_hi"></span> vs <span data-k="mi_rb_lo"></span> mi, p = <span data-k="p_rb"></span>).</p>
+          (median <span data-k="mi_rb_hi"></span> vs <span data-k="mi_rb_lo"></span> mi).</p>
         <p>The disadvantage comes from <b>flood exposure</b>, and it compounds where need overlaps. In High-FVI tracts with below-median income
           (<span data-k="pop_hvlow"></span> residents), only <span class="hl" data-k="cov_hvlow"></span> are within a mile, and
           <span data-k="car_hvlow"></span> of households there have no car (<span data-k="car_all"></span> citywide). In High-FVI tracts with above-median rent burden,
@@ -146,10 +147,15 @@
         <p>A greedy maximal-coverage model adds centers one at a time. Like NYCEM, it only considers dry sites <b>outside</b> evacuation zones, and each time it picks the one
           whose 1-mile radius reaches the most uncovered High-FVI residents. Five sites raise coverage from <span class="hl" data-k="site_before"></span>
           to <span class="hl2" data-k="site_after"></span>.</p>
-        <p>But even with unlimited dry sites, coverage tops out at <b><span data-k="site_max"></span></b>. Most High-FVI residents (the Rockaways, Coney Island, Canarsie, the Staten Island shore) live too deep inside the zones for any dry center to be within a mile.
-          <b>Transportation</b> (evacuation buses, paratransit, pre-registration for people who need help) is the resource that has to close the rest of the gap.</p>
+        <p>But there is a limit. Even if the city put a center at every dry site it could, coverage would top out at <span data-k="site_max"></span>.</p>
       </div>
       <ol class="proposals" id="propList"></ol>
+    </div>
+    <div class="callout">
+      <div class="stat"><div class="v red" data-k="unreachable"></div>
+        <div class="l">of high flood-vulnerability residents live too deep in the evacuation zones for any new center to be within 1 mile</div></div>
+      <p>These residents are concentrated in the Rockaways, Coney Island, Canarsie and along the Staten Island shore. For them, the gap can't be closed
+        with buildings. <b>Transportation</b> has to do it: evacuation buses, paratransit, and pre-registration for people who will need help getting out.</p>
     </div>
   </section>
 
@@ -164,7 +170,8 @@
       <div><h3>Method</h3><ul>
         <li>Coverage: tract interior point ≤ 1 mi straight-line from a center</li>
         <li>Groups: FVI class, income &amp; <span data-k="rent_word"></span> quartiles</li>
-        <li>Mann–Whitney U on distance; Spearman ρ vs. income</li>
+        <li>Group comparisons of medians and coverage shares</li>
+        <li>Correlation of distance with FVI, income and rent burden (pandas <code>.corr()</code>)</li>
         <li>Gap = need percentile − coverage percentile</li>
         <li>Greedy maximal-coverage siting, dry candidates only</li>
         <li>Sensitivity: 2080s FVI gives <span data-k="sens80"></span> coverage</li></ul></div>
@@ -173,7 +180,7 @@
         <li>Straight-line distance, not walking, transit or bus routes</li>
         <li>1 mile is a planning benchmark, not an NYCEM standard</li>
         <li>FVI is coastal only, with no stormwater flooding</li>
-        <li>Tract averages hide building-level risk (basements)</li></ul></div>
+        <li>MAUP: results depend on using census tracts. Tract averages can hide block- and building-level differences, like basement apartments</li></ul></div>
     </div>
   </section>
 </main>

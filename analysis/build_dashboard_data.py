@@ -25,7 +25,6 @@ import numpy as np
 import pandas as pd
 import geopandas as gpd
 import shapely
-from scipy import stats
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW, CLEAN, OUT = ROOT / "data/raw", ROOT / "data/clean", ROOT / "docs/data"
@@ -109,13 +108,14 @@ t["gap"] = t.need - t.coverage
 
 
 # =============================================================================================
-# 5. GROUP COMPARISON + STATISTICAL TESTS
+# 5. GROUP COMPARISON + CORRELATION
 # Answers the research question directly. For each group (high FVI vs. no exposure, lowest vs.
 # highest income, most vs. least rent-burdened, and the overlap groups), it reports the share of
 # residents within 1 mile of a center, the median distance, the share of tracts more than
-# 2 miles away, and (if available) the share of households without a car. Mann-Whitney U tests check whether the distance differences between groups are
-# statistically significant. Spearman correlations check whether distance tracks income or rent,
-# both citywide and within flood-exposed tracts only. The 2080s FVI is a sensitivity check.
+# 2 miles away, and (if available) the share of households without a car. Then a correlation
+# matrix (pandas .corr(), as in the Week 4 lab) checks whether distance to a center moves with
+# income or rent burden, citywide and within flood-exposed tracts only. The 2080s FVI is a
+# sensitivity check.
 # =============================================================================================
 below_med_inc = t.med_hh_income < t.med_hh_income.median()
 above_med_rent = t[RENT] > t[RENT].median()
@@ -148,22 +148,15 @@ for name, d in groups.items():
 comparison = pd.DataFrame(rows)
 print(comparison.to_string(index=False))
 
-def mw(a, b, label):
-    a, b = groups[a].mi_to_center, groups[b].mi_to_center
-    return {"test": label, "median_a": round(a.median(), 2), "median_b": round(b.median(), 2),
-            "p": float(stats.mannwhitneyu(a, b).pvalue)}
-tests = [mw("High FVI (classes 4–5)", "No flood exposure (FVI 0)", "High FVI vs. no exposure"),
-         mw("Lowest-income 25%", "Highest-income 25%", "Lowest vs. highest income"),
-         mw(f"Most {RENT_SHORT.lower()} 25%", f"Least {RENT_SHORT.lower()} 25%", f"Most vs. least {RENT_SHORT.lower()}")]
-spearman = {"income": round(stats.spearmanr(t.mi_to_center, t.med_hh_income, nan_policy="omit")[0], 3),
-            "rent": round(stats.spearmanr(t.mi_to_center, t[RENT], nan_policy="omit")[0], 3),
-            "fvi": round(stats.spearmanr(t.mi_to_center, t.fvi_score)[0], 3)}
+corr_cols = ["mi_to_center", "med_hh_income", RENT, "fvi_score"]
+corr_all = t[corr_cols].corr()["mi_to_center"].round(3)
 ex = t[t.fvi >= 1]
-spearman_exposed = {"income": round(stats.spearmanr(ex.mi_to_center, ex.med_hh_income, nan_policy="omit")[0], 3),
-                    "rent": round(stats.spearmanr(ex.mi_to_center, ex[RENT], nan_policy="omit")[0], 3)}
+corr_ex = ex[corr_cols].corr()["mi_to_center"].round(3)
+corr = {"income": corr_all["med_hh_income"], "rent": corr_all[RENT], "fvi": corr_all["fvi_score"]}
+corr_exposed = {"income": corr_ex["med_hh_income"], "rent": corr_ex[RENT]}
 sens = {"fvi80_high_pct_within_1mi": round(100 * t.loc[(t.fvi_80s >= 4) & t.covered_1mi, "pop"].sum()
                                            / t.loc[t.fvi_80s >= 4, "pop"].sum(), 1)}
-print(tests, spearman, spearman_exposed, sens)
+print("correlation with distance (all tracts):", corr, "| flood-exposed tracts:", corr_exposed, sens)
 
 
 # =============================================================================================
@@ -247,8 +240,7 @@ cw = centers.to_crs(4326)[["bldg_name", "bldg_add", "city", "accessible", "geome
 summary = {
     "n_tracts": len(t), "n_centers": len(centers), "pop": int(t["pop"].sum()),
     "rent_var": RENT, "rent_label": RENT_LABEL, "rent_short": RENT_SHORT,
-    "comparison": comparison.to_dict("records"), "tests": tests, "spearman": spearman,
-    "spearman_exposed": spearman_exposed, "sensitivity": sens,
+    "comparison": comparison.to_dict("records"), "corr": corr, "corr_exposed": corr_exposed, "sensitivity": sens,
     "siting": siting, "hv_by_boro": by_boro.drop(columns="cp").round(2).to_dict("records"),
     "proposals": prop.drop(columns="geometry").to_dict("records"),
     "cases": cases.drop(columns="gw").round(3).to_dict("records"),

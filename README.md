@@ -8,11 +8,11 @@ that have high Flood Vulnerability Index (FVI) scores and high rates of low-inco
 | Step | File | What it does |
 |---|---|---|
 | 1 | `flood_equity.ipynb` | Downloads and cleans the data, and joins it into one row per 2020 census tract → `data/clean/tracts_nycem_fvi_acs.gpkg` |
-| 2 | `analysis/build_dashboard_data.py` | The analysis: FVI groups, 1-mile coverage, income and rent-burden comparisons, significance tests, siting model, case studies → `docs/data/` |
+| 2 | `analysis/build_dashboard_data.py` | The analysis: FVI groups, 1-mile coverage, income and rent-burden comparisons, correlations, siting model, case studies → `docs/data/` |
 | 3 | `docs/` | The website (`index.html`, `style.css`, `app.js`), which reads `docs/data/` |
 
 Run from this folder: open the notebook and run all cells, then `python analysis/build_dashboard_data.py`.
-Needs `pip install geopandas scipy matplotlib requests`.
+Needs `pip install geopandas matplotlib requests`.
 
 ## Data sources
 | File (`data/raw/`) | Source | Publisher | Used for |
@@ -41,4 +41,4 @@ To re-pull the Census data, run `export CENSUS_API_KEY=...` in your terminal. **
 ## Limitations
 Proximity isn't the same as use, and we don't know center capacity. Distances are straight-line, not walking or transit.
 1 mile is our benchmark, not an NYCEM standard. The FVI covers coastal flooding only, not inland cloudburst flooding.
-Tract averages hide building-level risk such as basement apartments.
+MAUP: results depend on using census tracts, and tract averages hide block- and building-level differences such as basement apartments.

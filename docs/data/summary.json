@@ -139,34 +139,14 @@
    "pct_no_vehicle": 52.9
   }
  ],
- "tests": [
-  {
-   "test": "High FVI vs. no exposure",
-   "median_a": 2.26,
-   "median_b": 0.78,
-   "p": 5.515148240724361e-68
-  },
-  {
-   "test": "Lowest vs. highest income",
-   "median_a": 0.77,
-   "median_b": 0.99,
-   "p": 1.5128181583062402e-07
-  },
-  {
-   "test": "Most vs. least rent-burdened",
-   "median_a": 0.94,
-   "median_b": 0.96,
-   "p": 0.48359478558902935
-  }
- ],
- "spearman": {
-  "income": 0.115,
-  "rent": 0.001,
-  "fvi": 0.34
+ "corr": {
+  "income": 0.028,
+  "rent": 0.007,
+  "fvi": 0.503
  },
- "spearman_exposed": {
-  "income": -0.025,
-  "rent": 0.087
+ "corr_exposed": {
+  "income": -0.093,
+  "rent": 0.051
  },
  "sensitivity": {
   "fvi80_high_pct_within_1mi": 17.1

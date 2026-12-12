@@ -4,7 +4,8 @@ const fmtPct = v => (v == null ? "–" : Math.round(v * 100) + "%");
 const fmtInt = d3.format(",");
 const p1 = v => (+v).toFixed(1) + "%";   // one decimal for every percentage
 const fmtUsd = v => (v == null ? "–" : "$" + d3.format(",.0f")(v));
-const RED = "#ff1f8e", BLUE = "#00b368", GREY = "#dcdcd6", MIDGREY = "#9a9ea5", INK = "#1d1630", GOLD = "#b6f000";   // y2k: hot pink / neon green / lime
+const FVI = "#0a5fd6", FVI_LIGHT = "#8cc8ff", BASE = "#6b7078";   // FVI blue = map FVI layer; BASE = comparison gray
+const RED = "#ff1f8e", BLUE = "#00b368", GREY = "#dcdcd6", MIDGREY = "#b9bcc1", INK = "#1d1630", GOLD = "#b6f000";   // y2k: hot pink / neon green / lime
 
 let tracts, S, map;
 const LAYERS = () => [
@@ -26,7 +27,7 @@ const LAYERS = () => [
 .then(D => {
   tracts = D.tracts; S = D.summary; window._prop = D.prop;
   fillText(); buildStats(); buildMap(D);
-  chartBoro(); chartCoverage(); chartScatter(); buildTable(); buildCases(); buildProposals();
+  chartBoro(); chartCoverage(); chartBox(); chartScatter(); buildTable(); buildCases(); buildProposals();
 }).catch(e => {
   console.error(e);
   document.body.insertAdjacentHTML("afterbegin", `<div style="padding:14px;background:#fff3cd;font-family:monospace">Couldn't load data: ${e}</div>`);
@@ -42,14 +43,14 @@ function fillText() {
     n_exposed: fmtInt(ex.tracts), n_hv: hv.tracts, pop_hv: fmtInt(hv.pop),
     cov_hv: p1(hv.pct_pop_within_1mi), cov_none: p1(none.pct_pop_within_1mi), mi_hv: hv.median_mi_to_center, mi_none: none.median_mi_to_center,
     over2_hv: Math.round(hv.pct_tracts_over_2mi) + "%", cov_bk: p1(bk.pct_within_1mi),
-    cov_q1: p1(q1.pct_pop_within_1mi), cov_q4: p1(q4.pct_pop_within_1mi), rho_inc_ex: S.spearman_exposed.income.toFixed(2),
+    cov_q1: p1(q1.pct_pop_within_1mi), cov_q4: p1(q4.pct_pop_within_1mi), r_fvi: S.corr.fvi.toFixed(2), r_inc: S.corr.income.toFixed(2), r_rent: S.corr.rent.toFixed(2),
     mi_rb_hi: grp("Most r").median_mi_to_center, mi_rb_lo: grp("Least r").median_mi_to_center,
-    p_rb: S.tests[2].p < 0.001 ? "< 0.001" : S.tests[2].p.toFixed(2),
     cov_hvrb: p1(grp("High FVI + above").pct_pop_within_1mi),
     car_hvlow: hvl.pct_no_vehicle != null ? p1(hvl.pct_no_vehicle) : "–", car_all: grp("All NYC").pct_no_vehicle != null ? p1(grp("All NYC").pct_no_vehicle) : "–",
     pop_hvlow: fmtInt(hvl.pop), cov_hvlow: p1(hvl.pct_pop_within_1mi),
-    site_before: fmtPct(S.siting.hv_pop_covered_now / S.siting.hv_pop), site_after: fmtPct(S.siting.hv_pop_covered_after / S.siting.hv_pop),
-    site_max: fmtPct(S.siting.hv_pop_max_coverable / S.siting.hv_pop),
+    site_before: p1(100 * S.siting.hv_pop_covered_now / S.siting.hv_pop), site_after: p1(100 * S.siting.hv_pop_covered_after / S.siting.hv_pop),
+    site_max: p1(100 * S.siting.hv_pop_max_coverable / S.siting.hv_pop),
+    unreachable: p1(100 - 100 * S.siting.hv_pop_max_coverable / S.siting.hv_pop),
     sens80: S.sensitivity.fvi80_high_pct_within_1mi + "%",
   };
   document.querySelectorAll("[data-k]").forEach(el => (el.textContent = k[el.dataset.k] ?? "–"));
@@ -57,10 +58,9 @@ function fillText() {
 function buildStats() {
   const hv = grp("High FVI (classes"), none = grp("No flood"), bk = S.hv_by_boro.find(b => b.boroname === "Brooklyn");
   const tiles = [
-    [p1(hv.pct_pop_within_1mi), "red", "of High-FVI residents live within 1 mile of an evacuation center"],
-    [p1(none.pct_pop_within_1mi), "blue", "of residents with no flood exposure do"],
-    [p1(bk.pct_within_1mi), "red", "of High-FVI residents in Brooklyn, home to the most High-FVI residents"],
-    [p1(100 * S.siting.hv_pop_max_coverable / S.siting.hv_pop), "", "maximum reachable within 1 mile from dry sites, so transportation has to close the rest"],
+    [p1(hv.pct_pop_within_1mi), "fvi", "of residents in high flood-vulnerability tracts live within 1 mile of an evacuation center"],
+    [p1(none.pct_pop_within_1mi), "base", "of residents in tracts with no flood exposure live within 1 mile of an evacuation center"],
+    [p1(bk.pct_within_1mi), "fvi", "of high flood-vulnerability residents in Brooklyn, the borough with the most, live within 1 mile of a center"],
   ];
   document.getElementById("stats").innerHTML = tiles.map(([v, c, l]) => `<div class="stat"><div class="v ${c}">${v}</div><div class="l">${l}</div></div>`).join("");
 }
@@ -196,7 +196,7 @@ function chartBoro() {
 function chartCoverage() {
   const order = ["No flood", "Highest-income", "All NYC", "Lowest-income", "Most r", "Least r", "In evacuation", "Any flood", "High FVI + above", "High FVI + below", "High FVI (classes"];
   const data = order.map(grp).filter(Boolean);
-  const color = d => d.group.startsWith("High FVI") ? RED : d.group.startsWith("No flood") ? BLUE : d.group.startsWith("All") ? MIDGREY : GREY;
+  const color = d => d.group.startsWith("High FVI") ? FVI : d.group.startsWith("No flood") ? BASE : d.group.startsWith("All") ? MIDGREY : GREY;
   document.getElementById("chartCoverage").append(Plot.plot({
     width: W("chartCoverage"), height: 380, marginLeft: 230, marginBottom: 46, style: { fontSize: "12px" },
     x: { domain: [0, 100], label: "% of residents within 1 mile", labelAnchor: "center", labelOffset: 40, grid: true, labelArrow: "none" }, y: { label: null, domain: data.map(d => d.group) },
@@ -205,12 +205,26 @@ function chartCoverage() {
       Plot.ruleX([0])],
   }));
 }
+function chartBox() {
+  // Week 4-style boxplot: distance to nearest center for each flood-exposure group
+  const order = ["No exposure (0)", "Moderate (FVI 1–3)", "High (FVI 4–5)"];
+  const data = tracts.features.map(f => f.properties);
+  document.getElementById("chartBox").append(Plot.plot({
+    width: W("chartBox"), height: 230, marginLeft: 150, marginBottom: 46, style: { fontSize: "12px" },
+    x: { label: "Miles to nearest evacuation center", labelAnchor: "center", labelOffset: 38, grid: true, labelArrow: "none", domain: [0, 8.5] },
+    y: { label: null, domain: order },
+    color: { domain: order, range: [BASE, FVI_LIGHT, FVI] },
+    marks: [Plot.boxX(data, { y: "fvi_group", x: "mi_to_center", fill: "fvi_group", stroke: "#4a4f57", r: 1.6, fillOpacity: 0.85 }),
+      Plot.ruleX([1], { stroke: RED, strokeDasharray: "4,3" }),
+      Plot.text([{ x: 1, t: "1 mile" }], { x: "x", text: "t", frameAnchor: "top", dy: -8, fill: RED, fontWeight: 500 })],
+  }));
+}
 function chartScatter() {
   const data = tracts.features.map(f => f.properties).filter(p => p.fvi >= 1 && p.med_hh_income);
   document.getElementById("chartScatter").append(Plot.plot({
     width: W("chartScatter"), height: 360, marginLeft: 50, marginBottom: 46, inset: 8, style: { fontSize: "11px" }, grid: true,
     x: { label: "Median household income", labelAnchor: "center", labelOffset: 38, tickFormat: d => "$" + d3.format("~s")(d), labelArrow: "none" }, y: { label: "Miles to nearest center", labelArrow: "none", domain: [0, 8.5] },
-    color: { legend: true, domain: ["Moderate (FVI 1–3)", "High (FVI 4–5)"], range: ["#8cc8ff", RED] },
+    color: { legend: true, domain: ["Moderate (FVI 1–3)", "High (FVI 4–5)"], range: [FVI_LIGHT, FVI] },
     marks: [Plot.ruleY([1], { stroke: INK, strokeDasharray: "4,3" }),
       
       Plot.dot(data, { x: "med_hh_income", y: "mi_to_center", fill: "fvi_group", r: 2.4, fillOpacity: 0.7, clip: true,
