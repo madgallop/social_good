@@ -1,5 +1,5 @@
 # Can New Yorkers in flood zones reach an evacuation center?
-**Mengjing · Yifan · Madeleine · Civic Analytics, Fall 2026**
+**Mengjing · Yifan · Madeleine · Urban Data For Social Good, Fall 2026**
 
 **Research question:** Do NYC Emergency Management (NYCEM) hurricane evacuation centers align spatially with census tracts
 that have high Flood Vulnerability Index (FVI) scores and high rates of low-income, rent-burdened households?
