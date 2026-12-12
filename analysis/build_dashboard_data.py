@@ -15,8 +15,8 @@ Data used (and only these)
     US Census ACS 2020-24 5-year estimates, 2020 census tracts.
 
 How to run (from the social_good folder)
-    python analysis/acs_extra.py              # optional, adds rent burden (needs CENSUS_API_KEY)
-    python analysis/build_dashboard_data.py   # writes docs/data/
+    1. run flood_equity.ipynb                 # downloads + cleans data -> data/clean/tracts_nycem_fvi_acs.gpkg
+    2. python analysis/build_dashboard_data.py   # analysis -> docs/data/ (the website)
 """
 import json
 from pathlib import Path
@@ -36,23 +36,17 @@ N_NEW_SITES = 5
 
 # =============================================================================================
 # 1. LOAD
-# Reads the tract table built in flood_equity.ipynb (census tracts already joined to ACS income,
-# poverty, renter share, age, and the FVI scores) and drops near-empty tracts (parks, airports).
-# Then loads the 60 NYCEM evacuation centers and the evacuation zones, all in the same projection
-# so distances come out in feet. If analysis/acs_extra.py has been run, rent burden is merged in;
-# otherwise renter share stands in for it, and the website labels it that way. Last, each tract
-# gets one interior point, used for every distance and zone lookup below.
+# Reads the tract table built by flood_equity.ipynb (2020 census tracts joined to ACS demographics
+# and the FVI scores; near-empty tracts already dropped). Then loads the 60 NYCEM evacuation
+# centers and the evacuation zones, all in the same projection so distances come out in feet.
+# If the notebook found rent-burden data, it is used; otherwise renter share stands in for it
+# and the website labels it that way. Last, each tract gets one interior point, used for every
+# distance and zone lookup below.
 # =============================================================================================
-tract_cols = ["GEOID", "boroname", "ntaname", "pop", "med_hh_income", "pct_poverty", "pct_renter",
-              "pct_65plus", "fshri", "ss_50s", "tid_50s", "ss_80s", "tid_80s", "geometry"]
-t = gpd.read_file(CLEAN / "tracts_flood_equity.gpkg")[tract_cols]          # EPSG:2263
-t = t[t["pop"] >= 100].copy()
+t = gpd.read_file(CLEAN / "tracts_nycem_fvi_acs.gpkg")                     # EPSG:2263, from the notebook
 centers = gpd.read_file(RAW / "hurricane_evacuation_centers.geojson").to_crs(t.crs)
 zones = gpd.read_file(RAW / "hurricane_evacuation_zones.geojson").to_crs(t.crs)
 
-extra = RAW / "acs2024_extra.csv"
-if extra.exists():
-    t = t.merge(pd.read_csv(extra, dtype={"GEOID": str}), on="GEOID", how="left")
 RENT = "pct_rent_burdened" if "pct_rent_burdened" in t else "pct_renter"
 RENT_LABEL = ("rent-burdened households (≥30% of income on rent)" if RENT == "pct_rent_burdened"
               else "renter households (rent-burden pull pending)")

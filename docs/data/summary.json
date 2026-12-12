@@ -128,15 +128,15 @@
   },
   {
    "group": "In evacuation zones 1\u20136",
-   "tracts": 869,
-   "pop": 3264887,
-   "pct_pop_within_1mi": 35.8,
-   "median_mi_to_center": 1.31,
-   "pct_tracts_over_2mi": 25.8,
-   "median_income": 79730,
-   "pct_rent": 50.1,
-   "pct_65plus": 16.9,
-   "pct_no_vehicle": 52.8
+   "tracts": 870,
+   "pop": 3272653,
+   "pct_pop_within_1mi": 35.9,
+   "median_mi_to_center": 1.32,
+   "pct_tracts_over_2mi": 25.7,
+   "median_income": 79634,
+   "pct_rent": 50.2,
+   "pct_65plus": 16.8,
+   "pct_no_vehicle": 52.9
   }
  ],
  "tests": [
@@ -144,19 +144,19 @@
    "test": "High FVI vs. no exposure",
    "median_a": 2.26,
    "median_b": 0.78,
-   "p": 5.502753802907772e-68
+   "p": 5.515148240724361e-68
   },
   {
    "test": "Lowest vs. highest income",
    "median_a": 0.77,
    "median_b": 0.99,
-   "p": 1.5097029473337702e-07
+   "p": 1.5128181583062402e-07
   },
   {
    "test": "Most vs. least rent-burdened",
    "median_a": 0.94,
    "median_b": 0.96,
-   "p": 0.48382861736160476
+   "p": 0.48359478558902935
   }
  ],
  "spearman": {
@@ -175,7 +175,7 @@
   "hv_pop": 898193,
   "hv_pop_covered_now": 146092,
   "hv_pop_covered_after": 291699,
-  "hv_pop_max_coverable": 394842
+  "hv_pop_max_coverable": 398703
  },
  "hv_by_boro": [
   {

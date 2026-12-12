@@ -1,43 +1,44 @@
-# NYC Flood Response Equity (Mengjing, Yifan, Madeleine)
+# Can New Yorkers in flood zones reach an evacuation center?
+**Mengjing · Yifan · Madeleine · Civic Analytics, Fall 2026**
 
-Open `flood_equity.ipynb` from this folder and run the cells top to bottom. The raw data is already in `data/raw/`, so the download cells skip files that already exist. To re-download, set `FORCE = True` or delete the file.
+**Research question:** Do NYC Emergency Management (NYCEM) hurricane evacuation centers align spatially with census tracts
+that have high Flood Vulnerability Index (FVI) scores and high rates of low-income, rent-burdened households?
 
-## Data (`data/raw/`)
-| File | Source | Notes |
+## Pipeline
+| Step | File | What it does |
 |---|---|---|
-| `311_flooding_YYYY.csv` | 311 (erm2-nwe9), DEP "Sewer" complaints | Covers 2020–Jul 2026. Descriptors: Sewer Backup (SA), Manhole Overflow (SA1), Catch Basin Clogged/Flooding (SC), Street Flooding (SJ), Highway Flooding (SH). About 148k rows. |
-| `sewer_backups_view.csv` | t4c7-6i2w | The curated view named in the proposal. It only has about 1.4k rows, so the analysis uses the full 311 pull. |
-| `flood_vulnerability_index.geojson` | mrjc-v9pm | `fshri` = socioeconomic susceptibility/recovery score (1–5). `ss_*`/`tid_*` = full FVI scores (exposure + FSHRI) for storm surge and tidal flooding. Coastal only, no stormwater. |
-| `hurricane_evacuation_centers.geojson` | p5md-weyf | NYCEM, 60 centers |
-| `hurricane_evacuation_zones.geojson` | epne-qv9x | NYCEM zones 1–6 |
-| `sandy_inundation_zone.geojson` | 5xsi-dfpx | |
-| `dep_green_infrastructure.geojson` | df32-vzax | DEP rain gardens, bioswales, etc. |
-| `floodnet_sensors.csv`, `floodnet_flood_events.csv` | kb2e-tjy3, aq7i-eu5q | |
-| `census_tracts_2020.geojson` | 63ge-mke6 | |
-| `acs2024_5yr_tracts.csv` | ACS 2020–24 5-yr | Income, poverty, tenure, race, 65+. This copy came from Census Reporter. Delete it and run the ACS cell with your Census key to pull it fresh. |
+| 1 | `flood_equity.ipynb` | Downloads and cleans the data, and joins it into one row per 2020 census tract → `data/clean/tracts_nycem_fvi_acs.gpkg` |
+| 2 | `analysis/build_dashboard_data.py` | The analysis: FVI groups, 1-mile coverage, income and rent-burden comparisons, significance tests, siting model, case studies → `docs/data/` |
+| 3 | `docs/` | The website (`index.html`, `style.css`, `app.js`), which reads `docs/data/` |
 
-## Outputs
-- `data/clean/tracts_flood_equity.gpkg` / `.csv`: one row per tract, with vulnerability, impacts, resources and demographics
-- `figures/`: maps, timeline, income-quintile boxplots, need-vs-resources gap
+Run from this folder: open the notebook and run all cells, then `python analysis/build_dashboard_data.py`.
+Needs `pip install geopandas scipy matplotlib requests`.
 
-## Caveats
-- 311 complaints show reporting behavior as well as flooding. Lower-income areas may under-report. Compare against FloodNet events and the FVI exposure scores.
-- "Response time" means time to close the 311 ticket. It doesn't measure how fast anyone actually responded on the ground.
-- Evacuation centers are a hurricane resource. Most sewer backups and street flooding come from cloudbursts, which have no matching NYCEM site layer.
+## Data sources
+| File (`data/raw/`) | Source | Publisher | Used for |
+|---|---|---|---|
+| `hurricane_evacuation_centers.geojson` | NYC Open Data [p5md-weyf](https://data.cityofnewyork.us/d/p5md-weyf) | NYCEM | The 60 evacuation centers: the resource we measure access to |
+| `hurricane_evacuation_zones.geojson` | NYC Open Data [epne-qv9x](https://data.cityofnewyork.us/d/epne-qv9x) | NYCEM | Zones 1–6: which tracts may be ordered to evacuate. New centers in the siting model must sit outside them |
+| `flood_vulnerability_index.geojson` | NYC Open Data [mrjc-v9pm](https://data.cityofnewyork.us/d/mrjc-v9pm) | Mayor's Office of Climate & Environmental Justice | Tract FVI: storm-surge and tidal exposure plus social susceptibility, for today, the 2050s and the 2080s |
+| `census_tracts_2020.geojson` | NYC Open Data [63ge-mke6](https://data.cityofnewyork.us/d/63ge-mke6) | NYC Dept. of City Planning | Tract boundaries and neighborhood (NTA) names, the join key |
+| `acs2024_5yr_tracts.csv` | Census API, ACS 2020–24 5-year | US Census Bureau | Population, median income (B19013), poverty (B17001), renters (B25003), age 65+ (B01001) |
+| `acs2024_housing_tracts.csv` / `acs2024_extra.csv` | Census API, ACS 2020–24 5-year | US Census Bureau | Rent burden ≥30% (B25070), no-vehicle households (B25044), disability (S1810) |
 
-## Coverage analysis + website (added Dec 11)
-**Scope:** the core analysis uses only NYCEM (evacuation centers + zones), the Flood Vulnerability Index and Census ACS.
-311 / DEP / FloodNet data appear only in the website's *Suggested future work* section.
+The ACS 2020–24 five-year estimates (released Jan 2026) are the newest Census data published for individual tracts.
+The notebook has a full variable-by-variable table.
+To re-pull the Census data, run `export CENSUS_API_KEY=...` in your terminal. **Never commit the key.**
 
-```
-analysis/build_dashboard_data.py   # NYCEM-only research-question analysis -> docs/data/*  (run after the notebook)
-analysis/acs_extra.py              # rent burden (needed for the 'rent-burdened' part of the question), no-car, disability from Census API (needs CENSUS_API_KEY env var)
-docs/                              # the website (index.html, style.css, app.js, data/)
-```
-**Run:** `pip install geopandas scipy` then `python analysis/build_dashboard_data.py` from this folder.
+## View the website
+- Double-click `docs/index.html`. It works offline except for the basemap and fonts.
+- Or in VS Code, right-click `docs/index.html` → *Open with Live Server*.
+- Published: GitHub repo Settings → Pages → `main` / `/docs`.
 
-**View locally:** double-click `docs/index.html` (works offline except basemap/fonts), or in VS Code right-click `docs/index.html` → *Open with Live Server*, or `cd docs && python -m http.server` → http://localhost:8000.
+## Key definitions
+- **High FVI:** 2050s FVI (higher of storm-surge and tidal) in classes 4–5. **No exposure:** FVI 0.
+- **Covered:** the tract's interior point is ≤ 1 mile (straight line) from an evacuation center.
+- **Gap:** need percentile (FVI + low income + rent burden) minus coverage percentile.
 
-**Publish (GitHub Desktop):** File → Add Local Repository → this folder → *create a repository* → Publish (uncheck "Keep this code private" if you want Pages on a free account). On github.com: Settings → Pages → Source *Deploy from a branch* → `main` / `/docs` → Save. Site appears at `https://<user>.github.io/<repo>/` in ~1 min.
-
-Never commit the Census key: use `export CENSUS_API_KEY=...` in your terminal (`.env` is gitignored).
+## Limitations
+Proximity isn't the same as use, and we don't know center capacity. Distances are straight-line, not walking or transit.
+1 mile is our benchmark, not an NYCEM standard. The FVI covers coastal flooding only, not inland cloudburst flooding.
+Tract averages hide building-level risk such as basement apartments.
