@@ -2,6 +2,7 @@
 // Reads docs/data/bundle.js (window.DATA) or the JSON files, all written by analysis/build_dashboard_data.py
 const fmtPct = v => (v == null ? "–" : Math.round(v * 100) + "%");
 const fmtInt = d3.format(",");
+const p1 = v => (+v).toFixed(1) + "%";   // one decimal for every percentage
 const fmtUsd = v => (v == null ? "–" : "$" + d3.format(",.0f")(v));
 const RED = "#ff1f8e", BLUE = "#00b368", GREY = "#dcdcd6", MIDGREY = "#9a9ea5", INK = "#1d1630", GOLD = "#b6f000";   // y2k: hot pink / neon green / lime
 
@@ -9,8 +10,6 @@ let tracts, S, map;
 const LAYERS = () => [
   { id: "fvi", label: "Flood Vulnerability Index (2050s)", desc: "FVI class for 2050s storm surge / tidal flooding. 0 = no residential exposure; 1–5 = vulnerability class among exposed tracts.",
     fixed: [0.5, 1.5, 2.5, 3.5, 4.5], colors: ["#f4f6f8", "#d3ecff", "#9fd2ff", "#5cb2ff", "#1f8bff", "#0a5fd6"], ticks: ["0", "1", "2", "3", "4", "5"] },
-  { id: "fshri", label: "Social susceptibility (FSHRI)", desc: "FVI's social component: income, age, disability, language, tenure, race (1–5). Scored for every tract.",
-    fixed: [1.5, 2.5, 3.5, 4.5], colors: ["#fbefff", "#f0c4fb", "#dc8bf1", "#c04ee0", "#8f1bb3"], ticks: ["1", "2", "3", "4", "5"] },
   { id: "med_hh_income", label: "Median household income", desc: "ACS 2020–24 5-year estimate.",
     colors: ["#f3fff0", "#cfffc2", "#93f77d", "#45e04a", "#00b368", "#007a47"], fmt: v => "$" + d3.format(".2s")(v) },
   { id: "rent_val", label: `${S.rent_short} share`, desc: `Share of ${S.rent_label}.`,
@@ -41,14 +40,14 @@ function fillText() {
   const k = {
     n_centers: S.n_centers, n_tracts: fmtInt(S.n_tracts), rent_word: S.rent_short.toLowerCase().replace("renters", "renter"),
     n_exposed: fmtInt(ex.tracts), n_hv: hv.tracts, pop_hv: fmtInt(hv.pop),
-    cov_hv: hv.pct_pop_within_1mi + "%", cov_none: none.pct_pop_within_1mi + "%", mi_hv: hv.median_mi_to_center, mi_none: none.median_mi_to_center,
-    over2_hv: Math.round(hv.pct_tracts_over_2mi) + "%", cov_bk: bk.pct_within_1mi + "%",
-    cov_q1: q1.pct_pop_within_1mi + "%", cov_q4: q4.pct_pop_within_1mi + "%", rho_inc_ex: S.spearman_exposed.income.toFixed(2),
+    cov_hv: p1(hv.pct_pop_within_1mi), cov_none: p1(none.pct_pop_within_1mi), mi_hv: hv.median_mi_to_center, mi_none: none.median_mi_to_center,
+    over2_hv: Math.round(hv.pct_tracts_over_2mi) + "%", cov_bk: p1(bk.pct_within_1mi),
+    cov_q1: p1(q1.pct_pop_within_1mi), cov_q4: p1(q4.pct_pop_within_1mi), rho_inc_ex: S.spearman_exposed.income.toFixed(2),
     mi_rb_hi: grp("Most r").median_mi_to_center, mi_rb_lo: grp("Least r").median_mi_to_center,
     p_rb: S.tests[2].p < 0.001 ? "< 0.001" : S.tests[2].p.toFixed(2),
-    cov_hvrb: grp("High FVI + above").pct_pop_within_1mi + "%",
-    car_hvlow: hvl.pct_no_vehicle != null ? hvl.pct_no_vehicle + "%" : "–", car_all: grp("All NYC").pct_no_vehicle != null ? grp("All NYC").pct_no_vehicle + "%" : "–",
-    pop_hvlow: fmtInt(hvl.pop), cov_hvlow: hvl.pct_pop_within_1mi + "%",
+    cov_hvrb: p1(grp("High FVI + above").pct_pop_within_1mi),
+    car_hvlow: hvl.pct_no_vehicle != null ? p1(hvl.pct_no_vehicle) : "–", car_all: grp("All NYC").pct_no_vehicle != null ? p1(grp("All NYC").pct_no_vehicle) : "–",
+    pop_hvlow: fmtInt(hvl.pop), cov_hvlow: p1(hvl.pct_pop_within_1mi),
     site_before: fmtPct(S.siting.hv_pop_covered_now / S.siting.hv_pop), site_after: fmtPct(S.siting.hv_pop_covered_after / S.siting.hv_pop),
     site_max: fmtPct(S.siting.hv_pop_max_coverable / S.siting.hv_pop),
     sens80: S.sensitivity.fvi80_high_pct_within_1mi + "%",
@@ -58,10 +57,10 @@ function fillText() {
 function buildStats() {
   const hv = grp("High FVI (classes"), none = grp("No flood"), bk = S.hv_by_boro.find(b => b.boroname === "Brooklyn");
   const tiles = [
-    [hv.pct_pop_within_1mi + "%", "red", "of High-FVI residents live within 1 mile of an evacuation center"],
-    [none.pct_pop_within_1mi + "%", "blue", "of residents with no flood exposure do"],
-    [bk.pct_within_1mi + "%", "red", "of High-FVI residents in Brooklyn, home to the most High-FVI residents"],
-    [fmtPct(S.siting.hv_pop_max_coverable / S.siting.hv_pop), "", "maximum reachable within 1 mile from dry sites, so transportation has to close the rest"],
+    [p1(hv.pct_pop_within_1mi), "red", "of High-FVI residents live within 1 mile of an evacuation center"],
+    [p1(none.pct_pop_within_1mi), "blue", "of residents with no flood exposure do"],
+    [p1(bk.pct_within_1mi), "red", "of High-FVI residents in Brooklyn, home to the most High-FVI residents"],
+    [p1(100 * S.siting.hv_pop_max_coverable / S.siting.hv_pop), "", "maximum reachable within 1 mile from dry sites, so transportation has to close the rest"],
   ];
   document.getElementById("stats").innerHTML = tiles.map(([v, c, l]) => `<div class="stat"><div class="v ${c}">${v}</div><div class="l">${l}</div></div>`).join("");
 }
@@ -93,19 +92,26 @@ function buildMap(D) {
   const layers = LAYERS();
   document.getElementById("layers").innerHTML = layers.map(L => `<button data-id="${L.id}">${L.label}</button>`).join("");
   map = new maplibregl.Map({ container: "mapEl", style: "https://basemaps.cartocdn.com/gl/positron-gl-style/style.json",
-    center: [-73.94, 40.68], zoom: 9.9, attributionControl: { compact: true }, cooperativeGestures: true });
+    center: [-73.94, 40.68], zoom: 9.9, minZoom: 9, maxZoom: 13.5,
+    maxBounds: [[-74.6, 40.35], [-73.3, 41.05]], attributionControl: { compact: true }, cooperativeGestures: true });
   map._layers = layers;
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
   const buffers = { type: "FeatureCollection", features: D.centers.features.map(f => turf.circle(f.geometry.coordinates, 1, { units: "miles", steps: 48 })) };
   map.on("load", () => {
-    const firstLabel = map.getStyle().layers.find(l => l.type === "symbol")?.id;
+    // basemap clean-up: tract data is the story, so hide buildings, POIs, house numbers, road names, transit
+    const KEEP_LABELS = /place|water|park_name/i;
+    map.getStyle().layers.forEach(l => {
+      if (/building|poi|housenumber|aeroway|transit|railway|rail|roadname|highway_name|road_label|landcover|landuse|park/i.test(l.id)
+          && !KEEP_LABELS.test(l.id)) map.setLayoutProperty(l.id, "visibility", "none");
+    });
+    const firstLabel = undefined;   // add data layers on top of everything; place labels are moved back above below
     map.addSource("tracts", { type: "geojson", data: D.tracts, promoteId: "GEOID" });
     map.addSource("zones", { type: "geojson", data: D.zones });
     map.addSource("centers", { type: "geojson", data: D.centers });
     map.addSource("buffers", { type: "geojson", data: buffers });
     map.addSource("prop", { type: "geojson", data: D.prop });
     map.addLayer({ id: "tract-fill", type: "fill", source: "tracts", paint: { "fill-color": "#ddd", "fill-opacity": 0.85 } }, firstLabel);
-    map.addLayer({ id: "tract-line", type: "line", source: "tracts", paint: { "line-color": "#fff", "line-width": 0.3 } }, firstLabel);
+    map.addLayer({ id: "tract-line", type: "line", source: "tracts", paint: { "line-color": "#ffffff", "line-width": 0.4, "line-opacity": 0.7 } }, firstLabel);
     // neon glow: a wide blurred line underneath, a thin bright core on top
     map.addLayer({ id: "zones-glow", type: "line", source: "zones", layout: { visibility: "none" },
       paint: { "line-color": "#b026ff", "line-width": 5, "line-blur": 4, "line-opacity": 0.3 } });
@@ -124,6 +130,7 @@ function buildMap(D) {
       paint: { "circle-radius": 10, "circle-color": GOLD, "circle-stroke-color": "#a3a7ad", "circle-stroke-width": 1 } });
     map.addLayer({ id: "prop-label", type: "symbol", source: "prop", layout: { visibility: "none", "text-field": ["to-string", ["get", "rank"]], "text-size": 11,
       "text-font": ["Open Sans Bold"], "text-allow-overlap": true }, paint: { "text-color": INK } });
+    map.getStyle().layers.filter(l => l.type === "symbol" && KEEP_LABELS.test(l.id)).forEach(l => map.moveLayer(l.id));
     setLayer("fvi");
 
     let hovered = null;
@@ -150,14 +157,17 @@ function buildMap(D) {
   tgProp.onchange = e => vis(["prop", "prop-label"], e.target.checked);
 }
 function readout(p) {
-  document.getElementById("readout").innerHTML = `<div class="t">${p.ntaname}</div>
-  <div class="muted">${p.boroname} · tract ${p.GEOID.slice(5)} · ${p.evac_zone ? "evac zone " + p.evac_zone : "outside evac zones"}</div>
-  <dl><dt>Population</dt><dd>${fmtInt(p.pop)}</dd>
-  <dt>FVI 2050s / 2080s</dt><dd>${p.fvi} / ${p.fvi_80s}</dd><dt>Social susceptibility</dt><dd>${p.fshri ?? "–"}</dd>
+  const fviText = p.fvi === 0 ? "no exposure" : `class ${p.fvi}${p.fvi >= 4 ? " (high)" : ""}`;
+  // tract label from GEOID: last 6 digits, e.g. 059000 -> 590, 031401 -> 314.01
+  const code = p.GEOID.slice(-6), tractNo = String(+code.slice(0, 4)) + (code.slice(4) === "00" ? "" : "." + code.slice(4));
+  document.getElementById("readout").innerHTML = `<div class="t">${p.ntaname} (tract ${tractNo})</div>
+  <div class="muted">${p.boroname}</div>
+  <div class="muted">${p.evac_zone ? "Evacuation zone " + p.evac_zone : "Outside evacuation zones"}</div>
+  <dl><dt>Residents</dt><dd>${fmtInt(p.pop)}</dd>
+  <dt>Flood vulnerability (2050s)</dt><dd>${fviText}</dd>
   <dt>Median income</dt><dd>${fmtUsd(p.med_hh_income)}</dd><dt>${S.rent_short}</dt><dd>${fmtPct(p.rent_val)}</dd>
-  <dt>Age 65+</dt><dd>${fmtPct(p.pct_65plus)}</dd>
-  <dt>Miles to center</dt><dd>${(+p.mi_to_center).toFixed(2)}</dd><dt>Centers within 2 mi</dt><dd>${p.centers_within_2mi}</dd>
-  <dt>Gap score</dt><dd style="color:${p.gap > 0.15 ? RED : "inherit"}">${(+p.gap).toFixed(2)}</dd></dl>`;
+  <dt>Miles to nearest center</dt><dd>${(+p.mi_to_center).toFixed(1)}</dd>
+  <dt>Need − coverage gap</dt><dd style="color:${p.gap > 0.15 ? RED : "inherit"}">${(+p.gap).toFixed(2)}</dd></dl>`;
 }
 function flyToNTA(nta) {
   const fs = tracts.features.filter(f => f.properties.ntaname === nta);
@@ -175,11 +185,11 @@ function chartBoro() {
     { boro: b.boroname, part: "Farther than 1 mi", n: b.pop * (1 - b.pct_within_1mi / 100) }]);
   const order = S.hv_by_boro.slice().sort((a, b) => b.pop - a.pop).map(d => d.boroname);
   document.getElementById("chartBoro").append(Plot.plot({
-    width: W("chartBoro"), height: 250, marginLeft: 100, style: { fontSize: "12px" },
-    x: { label: "High-FVI residents", tickFormat: "s", grid: true }, y: { label: null, domain: order },
+    width: W("chartBoro"), height: 270, marginLeft: 100, marginBottom: 46, marginRight: 110, style: { fontSize: "12px" },
+    x: { label: "High-FVI residents", labelAnchor: "center", labelOffset: 38, tickFormat: "s", grid: true, labelArrow: "none" }, y: { label: null, domain: order },
     color: { legend: true, domain: ["Within 1 mi", "Farther than 1 mi"], range: [BLUE, "#ffc2e2"] },
     marks: [Plot.barX(data, { y: "boro", x: "n", fill: "part", order: ["Within 1 mi", "Farther than 1 mi"] }),
-      Plot.text(S.hv_by_boro, { y: "boroname", x: "pop", text: d => d.pct_within_1mi + "% covered", dx: 6, textAnchor: "start", fontFamily: "IBM Plex Sans" }),
+      Plot.text(S.hv_by_boro, { y: "boroname", x: "pop", text: d => p1(d.pct_within_1mi) + " covered", dx: 6, textAnchor: "start", fontFamily: "IBM Plex Sans, system-ui, sans-serif" }),
       Plot.ruleX([0])],
   }));
 }
@@ -189,29 +199,32 @@ function chartCoverage() {
   const color = d => d.group.startsWith("High FVI") ? RED : d.group.startsWith("No flood") ? BLUE : d.group.startsWith("All") ? MIDGREY : GREY;
   document.getElementById("chartCoverage").append(Plot.plot({
     width: W("chartCoverage"), height: 380, marginLeft: 230, marginBottom: 46, style: { fontSize: "12px" },
-    x: { domain: [0, 100], label: "% of residents within 1 mile", labelAnchor: "center", labelOffset: 40, grid: true }, y: { label: null, domain: data.map(d => d.group) },
+    x: { domain: [0, 100], label: "% of residents within 1 mile", labelAnchor: "center", labelOffset: 40, grid: true, labelArrow: "none" }, y: { label: null, domain: data.map(d => d.group) },
     marks: [Plot.barX(data, { y: "group", x: "pct_pop_within_1mi", fill: color }),
-      Plot.text(data, { y: "group", x: "pct_pop_within_1mi", text: d => d.pct_pop_within_1mi + "%", dx: 4, textAnchor: "start", fontFamily: "IBM Plex Sans" }),
+      Plot.text(data, { y: "group", x: "pct_pop_within_1mi", text: d => p1(d.pct_pop_within_1mi), dx: 4, textAnchor: "start", fontFamily: "IBM Plex Sans, system-ui, sans-serif" }),
       Plot.ruleX([0])],
   }));
 }
 function chartScatter() {
   const data = tracts.features.map(f => f.properties).filter(p => p.fvi >= 1 && p.med_hh_income);
   document.getElementById("chartScatter").append(Plot.plot({
-    width: W("chartScatter"), height: 340, marginLeft: 44, style: { fontSize: "11px" }, grid: true,
-    x: { label: "Median household income", tickFormat: d => "$" + d3.format("~s")(d) }, y: { label: "Miles to nearest center" },
-    color: { legend: true, domain: ["Moderate (FVI 1–3)", "High (FVI 4–5)"], range: ["#7be08f", RED] },
+    width: W("chartScatter"), height: 360, marginLeft: 50, marginBottom: 46, inset: 8, style: { fontSize: "11px" }, grid: true,
+    x: { label: "Median household income", labelAnchor: "center", labelOffset: 38, tickFormat: d => "$" + d3.format("~s")(d), labelArrow: "none" }, y: { label: "Miles to nearest center", labelArrow: "none", domain: [0, 8.5] },
+    color: { legend: true, domain: ["Moderate (FVI 1–3)", "High (FVI 4–5)"], range: ["#8cc8ff", RED] },
     marks: [Plot.ruleY([1], { stroke: INK, strokeDasharray: "4,3" }),
-      Plot.text([{ y: 1, t: "1 mile" }], { y: "y", text: "t", frameAnchor: "right", dy: -7, fill: INK }),
-      Plot.dot(data, { x: "med_hh_income", y: "mi_to_center", fill: "fvi_group", r: 2.4, fillOpacity: 0.7,
+      
+      Plot.dot(data, { x: "med_hh_income", y: "mi_to_center", fill: "fvi_group", r: 2.4, fillOpacity: 0.7, clip: true,
         title: d => `${d.ntaname}\n${fmtUsd(d.med_hh_income)} · ${d.mi_to_center.toFixed(1)} mi · FVI ${d.fvi}` }),
-      Plot.linearRegressionY(data, { x: "med_hh_income", y: "mi_to_center", stroke: INK, strokeWidth: 1 })],
+      Plot.text([{ y: 1, t: "1 mile" }], { y: "y", text: "t", frameAnchor: "left", textAnchor: "start", dx: 4, dy: -7, fill: INK,
+        stroke: "white", strokeWidth: 3, paintOrder: "stroke", fontWeight: 500 }),
+      ],
   }));
 }
 function buildTable() {
   const cols = [["group", "Group"], ["tracts", "Tracts"], ["pop", "Residents"], ["pct_pop_within_1mi", "% ≤ 1 mi"], ["median_mi_to_center", "Median mi"],
     ["pct_tracts_over_2mi", "% tracts > 2 mi"], ["median_income", "Median income"], ["pct_rent", "% " + S.rent_short.toLowerCase()], ["pct_65plus", "% 65+"]];
-  const f = (k, v) => k === "pop" ? fmtInt(v) : k === "median_income" ? fmtUsd(v) : v;
+  const f = (k, v) => k === "group" ? v : k === "pop" || k === "tracts" ? fmtInt(v) : k === "median_income" ? fmtUsd(v)
+                   : k === "median_mi_to_center" ? (+v).toFixed(2) : (+v).toFixed(1);
   document.getElementById("cmpTable").innerHTML = `<thead><tr>${cols.map(c => `<th>${c[1]}</th>`).join("")}</tr></thead><tbody>${
     S.comparison.map(r => `<tr class="${r.group.startsWith("High FVI") ? "key" : ""}">${cols.map(([k]) => `<td>${f(k, r[k])}</td>`).join("")}</tr>`).join("")}</tbody>`;
 }
@@ -235,7 +248,7 @@ function buildCases() {
 function buildProposals() {
   document.getElementById("propList").innerHTML = S.proposals.map(p => `<li data-nta="${p.nta}"><span class="r">${p.rank}</span>
     <span><span class="n">near ${p.nta}</span><br><span class="b">${p.boro} · reaches ${p.tracts_covered} High-FVI tracts</span></span>
-    <span class="p">+${fmtInt(p.new_pop_covered)}</span></li>`).join("");
+    <span class="p">+${fmtInt(p.new_pop_covered)}<br><span class="b">residents</span></span></li>`).join("");
   document.querySelectorAll(".proposals li").forEach(el => (el.onclick = () => {
     tgProp.checked = true; ["prop", "prop-label"].forEach(id => map.setLayoutProperty(id, "visibility", "visible"));
     tgHV.checked = true; ["tract-hv-glow", "tract-hv"].forEach(id => map.setLayoutProperty(id, "visibility", "visible"));
