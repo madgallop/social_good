@@ -35,7 +35,7 @@
     <div class="toggles">
       <label><input type="checkbox" id="tgCenters" checked> <span class="sw sw-center"></span>Evacuation centers</label>
       <label><input type="checkbox" id="tgBuffers"> <span class="sw sw-buffer"></span>1-mile radius</label>
-      <label><input type="checkbox" id="tgZones"> <span class="sw sw-zone"></span>Evacuation zones 1–6</label>
+      <label><input type="checkbox" id="tgZones"> <span class="sw sw-zone"></span>Evacuation zones 1–2</label>
       <label><input type="checkbox" id="tgHV"> <span class="sw sw-hv"></span>Outline High-FVI tracts</label>
       <label><input type="checkbox" id="tgProp"> <span class="sw sw-prop"></span>Model-proposed sites</label>
     </div>
@@ -46,7 +46,6 @@
 
 <main class="wrap">
   <section id="vulnerable">
-    <p class="num">01</p>
     <h2>Where are the flood-vulnerable neighborhoods?</h2>
     <div class="cols">
       <div>
@@ -62,7 +61,6 @@
   </section>
 
   <section id="coverage">
-    <p class="num">02</p>
     <h2>Do evacuation centers sit where vulnerability is highest?</h2>
     <div class="cols">
       <div>
@@ -70,7 +68,7 @@
           compared with <span class="hl2" data-k="cov_none"></span> of residents with no flood exposure. The median High-FVI tract is <span data-k="mi_hv"></span> mi
           from the nearest center, compared with <span data-k="mi_none"></span> mi (Mann–Whitney p &lt; 0.001). <span data-k="over2_hv"></span> of High-FVI tracts are more than 2 miles away.</p>
         <p>In Brooklyn, home to the most High-FVI residents, only <span class="hl" data-k="cov_bk"></span> are within a mile.</p>
-        <p class="note">This is partly by design: NYCEM puts centers <i>outside</i> evacuation zones so they stay dry and usable. So distance alone isn't
+        <p>This is partly by design: NYCEM puts centers <i>outside</i> evacuation zones so they stay dry and usable. So distance alone isn't
           a failure. The question is how residents without a car, older adults and people with disabilities get there.</p>
       </div>
       <figure><figcaption>% of residents within 1 mile of an evacuation center</figcaption><div id="chartCoverage" class="chart"></div></figure>
@@ -78,7 +76,6 @@
   </section>
 
   <section id="income">
-    <p class="num">03</p>
     <h2>Are low-income and <span data-k="rent_word"></span> households at a further disadvantage?</h2>
     <div class="cols">
       <div>
@@ -98,7 +95,6 @@
   </section>
 
   <section id="cases">
-    <p class="num">04</p>
     <h2>Case studies: the largest need-coverage gaps</h2>
     <p>These are flood-exposed neighborhoods ranked by population-weighted gap, where need = FVI + low income + <span data-k="rent_word"></span> share and coverage = proximity to a center.
       We show the top neighborhood in each of the three highest-gap boroughs. Click a card to zoom the map.</p>
@@ -106,7 +102,6 @@
   </section>
 
   <section id="siting">
-    <p class="num">05</p>
     <h2>Could new centers close the gap?</h2>
     <div class="cols">
       <div>
@@ -121,7 +116,6 @@
   </section>
 
   <section id="methods">
-    <p class="num">06</p>
     <h2>Methods &amp; limitations</h2>
     <div class="cols3">
       <div><h3>Data</h3><ul>

@@ -222,7 +222,7 @@ print(cases)
 # =============================================================================================
 # 8. EXPORT FOR THE WEBSITE
 # Writes everything the dashboard reads into docs/data/. tracts.geojson holds simplified tract
-# shapes with their attributes; centers, proposed sites and simplified zones are separate files;
+# shapes with their attributes; centers, proposed sites and the zone 1-2 outline are separate files;
 # summary.json holds every number quoted on the site. bundle.js packs all of it into one file so
 # index.html also works when opened by double-click. A full tract-level CSV goes to data/clean/
 # for anyone who wants to check the numbers.
@@ -239,7 +239,7 @@ for c in web.select_dtypes("float").columns:
     web[c] = web[c].round(3)
 
 zw = zones.assign(zone=pd.to_numeric(zones.hurricane_, errors="coerce")).dropna(subset=["zone"])
-zw = zw[zw.zone <= 6].dissolve("zone").reset_index()[["zone", "geometry"]]
+zw = gpd.GeoDataFrame({"zone": ["1–2"]}, geometry=[zw[zw.zone <= 2].union_all()], crs=zones.crs)   # map shows zones 1-2 as one outline
 zw["geometry"] = shapely.set_precision(zw.geometry.simplify(80).to_crs(4326).values, 1e-5)
 zw = gpd.GeoDataFrame(zw, geometry="geometry", crs=4326)
 cw = centers.to_crs(4326)[["bldg_name", "bldg_add", "city", "accessible", "geometry"]]
