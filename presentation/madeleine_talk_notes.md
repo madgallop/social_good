@@ -31,7 +31,7 @@ Numbers are from docs/data/summary.json.
 - Throgs Neck–Schuylerville (Bronx): higher income and mostly car-owning. Its gap is distance + rent burden, a reminder that the gap score isn't just poverty.
 
 **5:00 Siting (1 min)**
-- Greedy max-coverage, using only dry sites outside the zones (NYCEM's own rule): 5 new centers → coverage goes from 16.3% to 32.5%.
+- We tested where 5 new centers would help most: one at a time, only on dry land outside the zones (NYCEM's own rule), each where it reaches the most uncovered High-FVI residents. 5 new centers → coverage goes from 16.3% to 32.5%.
 - Ceiling: even unlimited dry sites reach only ~44%. Most High-FVI residents live too deep in the zones.
 - So the real equity lever is **transportation**: evacuation buses, paratransit, and pre-registration for people who need help.
 

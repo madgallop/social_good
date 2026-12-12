@@ -144,8 +144,9 @@
     <h2>Could new centers close the gap?</h2>
     <div class="cols">
       <div>
-        <p>A greedy maximal-coverage model adds centers one at a time. Like NYCEM, it only considers dry sites <b>outside</b> evacuation zones, and each time it picks the one
-          whose 1-mile radius reaches the most uncovered High-FVI residents. Five sites raise coverage from <span class="hl" data-k="site_before"></span>
+        <p>We tested where five new centers would help most. Following NYCEM's rule, each one could only go on dry land, outside the evacuation zones.
+          We placed them one at a time, each in the spot that would bring the most high-FVI residents not already near a center within a mile.
+          Together, the five new centers would raise coverage from <span class="hl" data-k="site_before"></span>
           to <span class="hl2" data-k="site_after"></span>.</p>
         <p>But there is a limit. Even if the city put a center at every dry site it could, coverage would top out at <span data-k="site_max"></span>.</p>
       </div>
@@ -173,7 +174,7 @@
         <li>Group comparisons of medians and coverage shares</li>
         <li>Correlation of distance with FVI, income and rent burden (pandas <code>.corr()</code>)</li>
         <li>Gap = need percentile − coverage percentile</li>
-        <li>Greedy maximal-coverage siting, dry candidates only</li>
+        <li>New sites: placed one at a time on dry land, each where it reaches the most uncovered high-FVI residents</li>
         <li>Sensitivity: 2080s FVI gives <span data-k="sens80"></span> coverage</li></ul></div>
       <div><h3>Limitations</h3><ul>
         <li>Proximity ≠ use: we don't observe who actually goes, or center capacity</li>
