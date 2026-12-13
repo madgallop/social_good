@@ -84,7 +84,7 @@
         <ul class="plain">
           <li><b>Evacuation centers and evacuation zones 1–6:</b> NYC Emergency Management (NYCEM), via NYC Open Data</li>
           <li><b>Flood Vulnerability Index (2050s storm surge and tidal flooding):</b> NYC Mayor's Office of Climate &amp; Environmental Justice, via NYC Open Data</li>
-          <li><b>Median income, rent burden, car ownership, age 65+:</b> US Census American Community Survey, 2020–24 five-year estimates</li>
+          <li><b>Median income and rent burden</b> (plus car ownership, for context)<b>:</b> US Census American Community Survey, 2020–24 five-year estimates</li>
           <li><b>Census tract boundaries (2020):</b> NYC Department of City Planning</li>
         </ul>
         <figure class="photo">
@@ -102,33 +102,31 @@
         <li><b>Groups:</b> tracts are grouped by FVI class (high = classes 4–5, none = 0) and split into quartiles of income and rent burden. We compare median distance and the share of residents covered.</li>
         <li><b>Correlation:</b> how distance to a center moves with FVI, income and rent burden (Pearson correlation coefficient).</li>
         <li><b>Gap score</b> and <b>new sites:</b> explained on the next two slides.</li>
-        <li><b>Check:</b> we reran coverage with the FVI's other time frames. <span data-k="sens_cur"></span> of high-FVI residents are covered using today's FVI and <span data-k="sens80"></span> using the 2080s, compared with <span data-k="cov_hv"></span> for the 2050s, so the result holds.</li>
       </ul>
     </div>
 
     <div class="slide">
       <h2>Methods: the gap score</h2>
-      <div class="eq">
-        <div class="term"><span class="name">Need</span><span class="sub">average of three rankings, counted equally: flood vulnerability, low income, rent burden</span></div>
-        <span class="op">−</span>
-        <div class="term"><span class="name">Coverage</span><span class="sub">ranking on how close the nearest evacuation center is (1 = closest)</span></div>
-        <span class="op">=</span>
-        <div class="term result"><span class="name">Gap</span><span class="sub">above 0: farther from a center than its need calls for</span></div>
-      </div>
-      <p class="eq-note">Each ranking lines up all <span data-k="n_tracts"></span> tracts on one measure, from 0 at the bottom to 1 at the top: 0.9 means a tract ranks higher than 90% of tracts. Rankings put dollars, percentages and miles on the same scale. Gap runs from −1 to +1.</p>
+      <p class="formula">Gap = Need − Coverage</p>
+      <ul class="plain">
+        <li><b>Need:</b> the average of three rankings, counted equally: FVI, low income and rent burden.</li>
+        <li><b class="c-cov">Coverage:</b> the ranking on how close the nearest evacuation center is (1 = closest).</li>
+        <li><b class="c-gap">A gap above 0</b> means a tract is farther from a center than its need calls for.</li>
+      </ul>
+      <p class="eq-note">Each ranking lines up all <span data-k="n_tracts"></span> tracts on one measure, from 0 at the bottom to 1 at the top. So 0.9 means a tract ranks higher than 90% of tracts.</p>
       <table class="eqtable" id="gapExamples"></table>
     </div>
 
     <div class="slide">
       <h2>Methods: testing new sites</h2>
       <p>Could more centers close the gap? We simulated adding five, following NYCEM's rule that centers sit on dry land, outside the evacuation zones.</p>
-      <ol class="steps">
-        <li><span class="n">1</span><b>List possible sites</b><span>The center of every tract outside evacuation zones 1–6: <span data-k="n_cand"></span> dry-land spots.</span></li>
-        <li><span class="n">2</span><b>Count who each could reach</b><span>High-FVI residents within 1 mile of the spot who aren't already within a mile of a center.</span></li>
-        <li><span class="n">3</span><b>Pick the best one</b><span>The spot that reaches the most people becomes a new center.</span></li>
-        <li><span class="n">4</span><b>Repeat five times</b><span>Count those people as covered, then find the next-best spot among everyone still left.</span></li>
+      <ol class="plainsteps">
+        <li><b>List possible sites:</b> the center of every tract outside evacuation zones 1–6, <span data-k="n_cand"></span> spots in all.</li>
+        <li><b>Count who each could reach:</b> high-FVI tracts whose center is within 1 mile of the spot and that aren't already within a mile of a center. We count each tract's whole population.</li>
+        <li><b>Pick the best one:</b> the spot that reaches the most people becomes a new center.</li>
+        <li><b>Repeat:</b> count those people as covered, then find the next-best spot. We stop at five.</li>
       </ol>
-      <p class="aside">Picking the best next spot each round is simple and easy to follow, but it isn't guaranteed to find the perfect set of five. The results are on the analysis slides.</p>
+      <p class="aside">Picking the best next spot each round is simple, but it isn't guaranteed to find the perfect set of five. The results are on the analysis slides.</p>
     </div>
 
   </div>

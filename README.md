@@ -21,8 +21,8 @@ Needs `pip install geopandas matplotlib requests`.
 | `hurricane_evacuation_zones.geojson` | NYC Open Data [epne-qv9x](https://data.cityofnewyork.us/d/epne-qv9x) | NYCEM | Zones 1–6: which tracts may be ordered to evacuate. New centers in the siting model must sit outside them |
 | `flood_vulnerability_index.geojson` | NYC Open Data [mrjc-v9pm](https://data.cityofnewyork.us/d/mrjc-v9pm) | Mayor's Office of Climate & Environmental Justice | Tract FVI: storm-surge and tidal exposure plus social susceptibility, for today, the 2050s and the 2080s |
 | `census_tracts_2020.geojson` | NYC Open Data [63ge-mke6](https://data.cityofnewyork.us/d/63ge-mke6) | NYC Dept. of City Planning | Tract boundaries and neighborhood (NTA) names, the join key |
-| `acs2024_5yr_tracts.csv` | Census API, ACS 2020–24 5-year | US Census Bureau | Population, median income (B19013), poverty (B17001), renters (B25003), age 65+ (B01001) |
-| `acs2024_housing_tracts.csv` / `acs2024_extra.csv` | Census API, ACS 2020–24 5-year | US Census Bureau | Rent burden ≥30% (B25070), no-vehicle households (B25044), disability (S1810) |
+| `acs2024_5yr_tracts.csv` | Census API, ACS 2020–24 5-year | US Census Bureau | Population, median income (B19013), poverty (B17001), renters (B25003) |
+| `acs2024_housing_tracts.csv` / `acs2024_extra.csv` | Census API, ACS 2020–24 5-year | US Census Bureau | Rent burden ≥30% (B25070), no-vehicle households (B25044) |
 
 The ACS 2020–24 five-year estimates (released Jan 2026) are the newest Census data published for individual tracts.
 The notebook has a full variable-by-variable table.

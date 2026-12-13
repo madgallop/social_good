@@ -185,25 +185,18 @@ figure.photo figcaption{font-size:.82rem;font-weight:400;color:var(--muted);marg
 .slide .two.data ul.plain{font-size:1.4cqw}
 .slide .two.data img{max-height:36cqw;width:auto;max-width:100%;margin:0 auto}
 
-/* gap-score equation slide */
-.eq{display:flex;align-items:stretch;gap:1.6cqw;margin:.4cqw 0 1.6cqw}
-.eq .term{flex:1;background:var(--bg);border-radius:10px;padding:1.6cqw 1.8cqw;display:flex;flex-direction:column;gap:.5cqw}
-.eq .term.result{background:#fff0f8}
-.eq .name{font-size:2.2cqw;font-weight:500;color:var(--ink)}
-.eq .term.result .name{color:var(--accent)}
-.eq .sub{font-size:1.1cqw;color:var(--ink2);line-height:1.4}
-.eq .op{align-self:center;font-size:3cqw;font-weight:300;color:var(--ink2)}
+/* gap-score and new-sites slides: plain */
+.slide .formula{font-size:2.2cqw;margin:.2cqw 0 1.2cqw;color:var(--ink)}
 .slide .eq-note{font-size:1.1cqw;color:var(--ink2);margin-bottom:1.4cqw}
-.slide table.eqtable{width:100%;border-collapse:collapse}
-.slide table.eqtable th{text-align:right;font-weight:600;line-height:1.35}
-.slide table.eqtable th:first-child,.slide table.eqtable td:first-child{text-align:left}
-.slide table.eqtable td{text-align:right}
-.slide table.eqtable tr.minor td{color:var(--ink2)}
-.slide table.eqtable tr.total td{border-top:2px solid var(--ink2);border-bottom:0;font-size:1.3cqw}
-.slide table.eqtable td.pos{color:var(--accent);font-weight:600}
-.slide table.eqtable td.neg{color:#00b368;font-weight:600}
-/* new-sites steps */
-.steps{list-style:none;padding:0;margin:1.2cqw 0 1.6cqw;display:grid;grid-template-columns:repeat(4,1fr);gap:1.6cqw;flex:1;align-content:center}
-.steps li{background:var(--bg);border-radius:10px;padding:1.8cqw;font-size:1.15cqw;color:var(--ink2);line-height:1.45;display:flex;flex-direction:column;gap:.5cqw}
-.steps .n{font-size:3cqw;font-weight:300;color:#0a5fd6;line-height:1}
-.steps b{color:var(--ink);font-size:1.3cqw}
+/* gap example table: plain grid like a Google Docs table */
+.slide table.eqtable{width:100%;border-collapse:collapse;font-size:1.1cqw}
+.slide table.eqtable th,.slide table.eqtable td{border:1px solid #444;padding:.55cqw .8cqw;text-align:left;font-weight:400;
+  color:var(--ink);font-variant-numeric:tabular-nums;vertical-align:top;line-height:1.35}
+.slide table.eqtable .muted{color:var(--ink2)}
+.slide ol.plainsteps{padding-left:2.2cqw;margin:1.2cqw 0 1.6cqw;font-size:1.4cqw;line-height:1.55}
+.slide ol.plainsteps li{margin-bottom:1.2cqw;padding-left:.4cqw}
+/* new-sites slide: bold lead-ins in the proposed-sites green (a deeper shade of the map's lime so it's readable) */
+.slide ol.plainsteps b{color:#5f8a00}
+/* gap score slide: same colors as the map's gap layer (pink = under-covered, green = well covered) */
+.slide .c-gap{color:#e0157f}
+.slide .c-cov{color:#00965a}

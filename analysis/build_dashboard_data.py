@@ -167,7 +167,6 @@ for name, d in groups.items():
         "pct_tracts_over_2mi": round(100 * (d.mi_to_center > 2).mean(), 1),
         "median_income": int(d.med_hh_income.median()),
         "pct_rent": round(100 * np.average(d[RENT].fillna(d[RENT].median()), weights=d["pop"]), 1),
-        "pct_65plus": round(100 * np.average(d.pct_65plus, weights=d["pop"]), 1),
         "pct_no_vehicle": (round(100 * np.average(d.pct_no_vehicle.fillna(d.pct_no_vehicle.median()), weights=d["pop"]), 1)
                            if "pct_no_vehicle" in d else None),
     })
@@ -284,10 +283,10 @@ print(cases)
 # to data/clean/ so anyone can check our numbers.
 # =============================================================================================
 # the columns the map needs
-keep = ["GEOID", "boroname", "ntaname", "pop", "med_hh_income", "pct_poverty", "pct_renter", "pct_65plus",
+keep = ["GEOID", "boroname", "ntaname", "pop", "med_hh_income", "pct_poverty", "pct_renter",
         "fshri", "fvi", "fvi_80s", "fvi_group", "inc_q", "rent_q", "evac_zone",
         "mi_to_center", "covered_1mi", "centers_within_2mi", "need", "coverage", "gap"]
-keep += [c for c in ("pct_rent_burdened", "pct_no_vehicle", "pct_disability") if c in t]
+keep += [c for c in ("pct_rent_burdened", "pct_no_vehicle") if c in t]
 web = t[keep + ["geometry"]].copy()
 web["rent_val"] = t[RENT]
 # simplify the shapes a little and round coordinates so the file loads faster

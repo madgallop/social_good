@@ -15,7 +15,6 @@
    "pct_tracts_over_2mi": 12.2,
    "median_income": 82692,
    "pct_rent": 50.1,
-   "pct_65plus": 16.6,
    "pct_no_vehicle": 52.8
   },
   {
@@ -27,7 +26,6 @@
    "pct_tracts_over_2mi": 57.5,
    "median_income": 75679,
    "pct_rent": 52.1,
-   "pct_65plus": 19.3,
    "pct_no_vehicle": 47.9
   },
   {
@@ -39,7 +37,6 @@
    "pct_tracts_over_2mi": 34.3,
    "median_income": 89432,
    "pct_rent": 49.4,
-   "pct_65plus": 17.6,
    "pct_no_vehicle": 50.6
   },
   {
@@ -51,7 +48,6 @@
    "pct_tracts_over_2mi": 5.5,
    "median_income": 82083,
    "pct_rent": 50.4,
-   "pct_65plus": 16.2,
    "pct_no_vehicle": 53.6
   },
   {
@@ -63,7 +59,6 @@
    "pct_tracts_over_2mi": 7.1,
    "median_income": 45285,
    "pct_rent": 56.9,
-   "pct_65plus": 15.4,
    "pct_no_vehicle": 68.2
   },
   {
@@ -75,7 +70,6 @@
    "pct_tracts_over_2mi": 15.3,
    "median_income": 136212,
    "pct_rent": 40.5,
-   "pct_65plus": 17.1,
    "pct_no_vehicle": 51.1
   },
   {
@@ -87,7 +81,6 @@
    "pct_tracts_over_2mi": 15.3,
    "median_income": 66782,
    "pct_rent": 67.0,
-   "pct_65plus": 16.2,
    "pct_no_vehicle": 50.3
   },
   {
@@ -99,7 +92,6 @@
    "pct_tracts_over_2mi": 11.9,
    "median_income": 113816,
    "pct_rent": 32.9,
-   "pct_65plus": 16.9,
    "pct_no_vehicle": 50.8
   },
   {
@@ -111,7 +103,6 @@
    "pct_tracts_over_2mi": 52.3,
    "median_income": 56837,
    "pct_rent": 55.0,
-   "pct_65plus": 20.2,
    "pct_no_vehicle": 58.1
   },
   {
@@ -123,7 +114,6 @@
    "pct_tracts_over_2mi": 59.7,
    "median_income": 68723,
    "pct_rent": 60.0,
-   "pct_65plus": 19.7,
    "pct_no_vehicle": 46.7
   },
   {
@@ -135,7 +125,6 @@
    "pct_tracts_over_2mi": 25.7,
    "median_income": 79634,
    "pct_rent": 50.2,
-   "pct_65plus": 16.8,
    "pct_no_vehicle": 52.9
   }
  ],

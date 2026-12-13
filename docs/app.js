@@ -237,7 +237,7 @@ function chartScatter() {
 }
 function buildTable() {
   const cols = [["group", "Group"], ["tracts", "Tracts"], ["pop", "Residents"], ["pct_pop_within_1mi", "% ≤ 1 mi"], ["median_mi_to_center", "Median mi"],
-    ["pct_tracts_over_2mi", "% tracts > 2 mi"], ["median_income", "Median income"], ["pct_rent", "% " + S.rent_short.toLowerCase()], ["pct_65plus", "% 65+"]];
+    ["pct_tracts_over_2mi", "% tracts > 2 mi"], ["median_income", "Median income"], ["pct_rent", "% " + S.rent_short.toLowerCase()]];
   const f = (k, v) => k === "group" ? v : k === "pop" || k === "tracts" ? fmtInt(v) : k === "median_income" ? fmtUsd(v)
                    : k === "median_mi_to_center" ? (+v).toFixed(2) : (+v).toFixed(1);
   document.getElementById("cmpTable").innerHTML = `<thead><tr>${cols.map(c => `<th>${c[1]}</th>`).join("")}</tr></thead><tbody>${
@@ -269,10 +269,10 @@ function buildGapExamples() {
   document.getElementById("gapExamples").innerHTML = `<thead><tr><th></th>
       <th>${hi.nta} (tract ${hi.tract})<br><span class="muted">highest gap in the city</span></th>
       <th>${lo.nta} (tract ${lo.tract})<br><span class="muted">lowest gap in the city</span></th></tr></thead><tbody>
-    ${rows.map(([l, k]) => `<tr class="minor"><td>${l}</td><td>${f(hi[k])}</td><td>${f(lo[k])}</td></tr>`).join("")}
-    <tr><td><b>Need</b> (average of the three)</td><td><b>${f(hi.need)}</b></td><td><b>${f(lo.need)}</b></td></tr>
-    <tr><td><b>Coverage</b> (nearest center)</td><td><b>${f(hi.coverage)}</b> <span class="muted">(${hi.mi.toFixed(1)} mi)</span></td><td><b>${f(lo.coverage)}</b> <span class="muted">(${lo.mi.toFixed(1)} mi)</span></td></tr>
-    <tr class="total"><td><b>Gap</b> = need − coverage</td><td class="pos">${sg(hi.gap)}</td><td class="neg">${sg(lo.gap)}</td></tr></tbody>`;
+    ${rows.map(([l, k]) => `<tr><td>${l}</td><td>${f(hi[k])}</td><td>${f(lo[k])}</td></tr>`).join("")}
+    <tr><td>Need (average of the three)</td><td>${f(hi.need)}</td><td>${f(lo.need)}</td></tr>
+    <tr><td>Coverage (nearest center)</td><td>${f(hi.coverage)} <span class="muted">(${hi.mi.toFixed(1)} mi)</span></td><td>${f(lo.coverage)} <span class="muted">(${lo.mi.toFixed(1)} mi)</span></td></tr>
+    <tr><td>Gap = need − coverage</td><td class="c-gap">${sg(hi.gap)}</td><td class="c-cov">${sg(lo.gap)}</td></tr></tbody>`;
 }
 function buildProposals() {
   document.getElementById("propList").innerHTML = S.proposals.map(p => `<li data-nta="${p.nta}"><span class="r">${p.rank}</span>
