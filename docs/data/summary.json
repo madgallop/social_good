@@ -149,9 +149,37 @@
   "rent": 0.051
  },
  "sensitivity": {
+  "fvi_cur_high_pct_within_1mi": 16.3,
   "fvi80_high_pct_within_1mi": 17.1
  },
+ "gap_examples": [
+  {
+   "nta": "Brighton Beach",
+   "boro": "Brooklyn",
+   "tract": "360.02",
+   "r_fvi": 0.99,
+   "r_lowinc": 0.96,
+   "r_rent": 0.92,
+   "need": 0.96,
+   "mi": 2.82,
+   "coverage": 0.04,
+   "gap": 0.91
+  },
+  {
+   "nta": "Park Slope",
+   "boro": "Brooklyn",
+   "tract": "155",
+   "r_fvi": 0.07,
+   "r_lowinc": 0.02,
+   "r_rent": 0.05,
+   "need": 0.04,
+   "mi": 0.08,
+   "coverage": 0.99,
+   "gap": -0.95
+  }
+ ],
  "siting": {
+  "n_candidates": 1358,
   "hv_pop": 898193,
   "hv_pop_covered_now": 146092,
   "hv_pop_covered_after": 291699,

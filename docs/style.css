@@ -174,8 +174,36 @@ figure.photo figcaption{font-size:.82rem;font-weight:400;color:var(--muted);marg
 .deck-dots i{width:.6cqw;height:.6cqw;min-width:6px;min-height:6px;border-radius:50%;background:#dfe1e4;cursor:pointer}
 .deck-dots i.on{background:#6b7078}
 
-/* full screen: fill the screen, keep 16:9 content centred */
-.deck:fullscreen{width:100vw;height:100vh;aspect-ratio:auto;margin:0;border-radius:0;display:flex;align-items:center;justify-content:center;background:#fff}
-.deck:fullscreen .deck-track{width:min(100vw, calc(100vh * 16 / 9));height:min(100vh, calc(100vw * 9 / 16))}
-.glance{padding:8px 0 28px}
+.glance{padding:36px 0 4px}
 @media (max-width:900px){.slide .two,.slide .grid2,.pico{grid-template-columns:1fr}}
+
+.maplink{color:var(--ink);text-decoration:underline;text-decoration-color:#0a5fd6;text-underline-offset:3px;cursor:pointer}
+.maplink:hover{color:#0a5fd6}
+.slide .callout p + p{margin-top:1.2cqw}
+
+.slide .two.data{grid-template-columns:1fr 0.85fr}
+.slide .two.data ul.plain{font-size:1.4cqw}
+.slide .two.data img{max-height:36cqw;width:auto;max-width:100%;margin:0 auto}
+
+/* gap-score equation slide */
+.eq{display:flex;align-items:stretch;gap:1.6cqw;margin:.4cqw 0 1.6cqw}
+.eq .term{flex:1;background:var(--bg);border-radius:10px;padding:1.6cqw 1.8cqw;display:flex;flex-direction:column;gap:.5cqw}
+.eq .term.result{background:#fff0f8}
+.eq .name{font-size:2.2cqw;font-weight:500;color:var(--ink)}
+.eq .term.result .name{color:var(--accent)}
+.eq .sub{font-size:1.1cqw;color:var(--ink2);line-height:1.4}
+.eq .op{align-self:center;font-size:3cqw;font-weight:300;color:var(--ink2)}
+.slide .eq-note{font-size:1.1cqw;color:var(--ink2);margin-bottom:1.4cqw}
+.slide table.eqtable{width:100%;border-collapse:collapse}
+.slide table.eqtable th{text-align:right;font-weight:600;line-height:1.35}
+.slide table.eqtable th:first-child,.slide table.eqtable td:first-child{text-align:left}
+.slide table.eqtable td{text-align:right}
+.slide table.eqtable tr.minor td{color:var(--ink2)}
+.slide table.eqtable tr.total td{border-top:2px solid var(--ink2);border-bottom:0;font-size:1.3cqw}
+.slide table.eqtable td.pos{color:var(--accent);font-weight:600}
+.slide table.eqtable td.neg{color:#00b368;font-weight:600}
+/* new-sites steps */
+.steps{list-style:none;padding:0;margin:1.2cqw 0 1.6cqw;display:grid;grid-template-columns:repeat(4,1fr);gap:1.6cqw;flex:1;align-content:center}
+.steps li{background:var(--bg);border-radius:10px;padding:1.8cqw;font-size:1.15cqw;color:var(--ink2);line-height:1.45;display:flex;flex-direction:column;gap:.5cqw}
+.steps .n{font-size:3cqw;font-weight:300;color:#0a5fd6;line-height:1}
+.steps b{color:var(--ink);font-size:1.3cqw}

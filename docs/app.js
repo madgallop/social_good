@@ -11,14 +11,14 @@ let tracts, S, map;
 const LAYERS = () => [
   { id: "fvi", label: "Flood Vulnerability Index (2050s)", desc: "FVI class for 2050s storm surge / tidal flooding. 0 = no residential exposure; 1–5 = vulnerability class among exposed tracts.",
     fixed: [0.5, 1.5, 2.5, 3.5, 4.5], colors: ["#f4f6f8", "#d3ecff", "#9fd2ff", "#5cb2ff", "#1f8bff", "#0a5fd6"], ticks: ["0", "1", "2", "3", "4", "5"] },
-  { id: "med_hh_income", label: "Median household income", desc: "ACS 2020–24 5-year estimate.",
-    colors: ["#f3fff0", "#cfffc2", "#93f77d", "#45e04a", "#00b368", "#007a47"], fmt: v => "$" + d3.format(".2s")(v) },
-  { id: "rent_val", label: `${S.rent_short} share`, desc: `Share of ${S.rent_label}.`,
-    colors: ["#fbffe8", "#effcb0", "#d6f56a", "#b6e32b", "#86b800", "#567a00"], fmt: fmtPct },
   { id: "mi_to_center", label: "Miles to nearest evacuation center", desc: "Straight-line distance from the tract's interior point to the closest NYCEM evacuation center.",
     fixed: [0.5, 1, 2, 3, 5], colors: ["#fff7ee", "#ffe0c2", "#ffbf85", "#ff9a47", "#f07116", "#b84d00"], ticks: ["0", "½", "1", "2", "3", "5+"] },
   { id: "gap", label: "Need − coverage gap", desc: `Red = farther from a center than need suggests. Need = FVI + low income + ${S.rent_short.toLowerCase()} share (percentiles).`,
     fixed: [-0.4, -0.15, 0.15, 0.4], colors: ["#00b368", "#9ff2b9", "#f3eff5", "#ff9fd0", "#ff1f8e"], ticks: ["better covered", "", "", "", "", "under-covered"] },
+  { id: "med_hh_income", label: "Median household income", desc: "ACS 2020–24 5-year estimate.",
+    colors: ["#f3fff0", "#cfffc2", "#93f77d", "#45e04a", "#00b368", "#007a47"], fmt: v => "$" + d3.format(".2s")(v) },
+  { id: "rent_val", label: `${S.rent_short} share`, desc: `Share of ${S.rent_label}.`,
+    colors: ["#fbffe8", "#effcb0", "#d6f56a", "#b6e32b", "#86b800", "#567a00"], fmt: fmtPct },
 ];
 
 (window.DATA ? Promise.resolve(window.DATA) : Promise.all(["tracts", "centers", "proposed_centers", "zones", "summary"].map(f =>
@@ -27,7 +27,7 @@ const LAYERS = () => [
 .then(D => {
   tracts = D.tracts; S = D.summary; window._prop = D.prop;
   fillText(); buildStats(); buildMap(D);
-  chartBoro(); chartCoverage(); chartBox(); chartScatter(); buildTable(); buildCases(); buildProposals();
+  chartBoro(); chartCoverage(); chartBox(); chartScatter(); buildTable(); buildCases(); buildProposals(); buildGapExamples();
 }).catch(e => {
   console.error(e);
   document.body.insertAdjacentHTML("afterbegin", `<div style="padding:14px;background:#fff3cd;font-family:monospace">Couldn't load data: ${e}</div>`);
@@ -51,7 +51,8 @@ function fillText() {
     site_before: p1(100 * S.siting.hv_pop_covered_now / S.siting.hv_pop), site_after: p1(100 * S.siting.hv_pop_covered_after / S.siting.hv_pop),
     site_max: p1(100 * S.siting.hv_pop_max_coverable / S.siting.hv_pop),
     unreachable: p1(100 - 100 * S.siting.hv_pop_max_coverable / S.siting.hv_pop),
-    sens80: S.sensitivity.fvi80_high_pct_within_1mi + "%",
+    sens80: p1(S.sensitivity.fvi80_high_pct_within_1mi), sens_cur: p1(S.sensitivity.fvi_cur_high_pct_within_1mi),
+    n_cand: fmtInt(S.siting.n_candidates),
   };
   document.querySelectorAll("[data-k]").forEach(el => (el.textContent = k[el.dataset.k] ?? "–"));
 }
@@ -170,7 +171,6 @@ function readout(p) {
   <dt>Need − coverage gap</dt><dd style="color:${p.gap > 0.15 ? RED : "inherit"}">${(+p.gap).toFixed(2)}</dd></dl>`;
 }
 function flyToNTA(nta) {
-  if (document.fullscreenElement) document.exitFullscreen();
   const fs = tracts.features.filter(f => f.properties.ntaname === nta);
   if (!fs.length) return;
   document.getElementById("map").scrollIntoView({ behavior: "smooth" });
@@ -260,12 +260,25 @@ function buildCases() {
     <dt>Gap score</dt><dd style="color:${RED}">${c.gap.toFixed(2)}</dd></dl><div class="go">Show on map</div></div>`).join("");
   document.querySelectorAll(".card").forEach(el => (el.onclick = () => flyToNTA(el.dataset.nta)));
 }
+// named neighborhoods in the slide text jump to the map
+document.querySelectorAll(".maplink").forEach(el => (el.onclick = e => { e.preventDefault(); flyToNTA(el.dataset.nta); }));
+function buildGapExamples() {
+  // worked example of the gap score: the highest- and lowest-gap tracts in the city
+  const [hi, lo] = S.gap_examples, f = v => (+v).toFixed(2), sg = v => (v > 0 ? "+" : "") + f(v);
+  const rows = [["Flood vulnerability ranking", "r_fvi"], ["Low-income ranking", "r_lowinc"], [`${S.rent_short} ranking`, "r_rent"]];
+  document.getElementById("gapExamples").innerHTML = `<thead><tr><th></th>
+      <th>${hi.nta} (tract ${hi.tract})<br><span class="muted">highest gap in the city</span></th>
+      <th>${lo.nta} (tract ${lo.tract})<br><span class="muted">lowest gap in the city</span></th></tr></thead><tbody>
+    ${rows.map(([l, k]) => `<tr class="minor"><td>${l}</td><td>${f(hi[k])}</td><td>${f(lo[k])}</td></tr>`).join("")}
+    <tr><td><b>Need</b> (average of the three)</td><td><b>${f(hi.need)}</b></td><td><b>${f(lo.need)}</b></td></tr>
+    <tr><td><b>Coverage</b> (nearest center)</td><td><b>${f(hi.coverage)}</b> <span class="muted">(${hi.mi.toFixed(1)} mi)</span></td><td><b>${f(lo.coverage)}</b> <span class="muted">(${lo.mi.toFixed(1)} mi)</span></td></tr>
+    <tr class="total"><td><b>Gap</b> = need − coverage</td><td class="pos">${sg(hi.gap)}</td><td class="neg">${sg(lo.gap)}</td></tr></tbody>`;
+}
 function buildProposals() {
   document.getElementById("propList").innerHTML = S.proposals.map(p => `<li data-nta="${p.nta}"><span class="r">${p.rank}</span>
     <span><span class="n">near ${p.nta}</span><br><span class="b">${p.boro} · reaches ${p.tracts_covered} High-FVI tracts</span></span>
     <span class="p">+${fmtInt(p.new_pop_covered)}<br><span class="b">residents</span></span></li>`).join("");
   document.querySelectorAll(".proposals li").forEach(el => (el.onclick = () => {
-    if (document.fullscreenElement) document.exitFullscreen();
     tgProp.checked = true; ["prop", "prop-label"].forEach(id => map.setLayoutProperty(id, "visibility", "visible"));
     tgHV.checked = true; ["tract-hv-glow", "tract-hv"].forEach(id => map.setLayoutProperty(id, "visibility", "visible"));
     document.getElementById("map").scrollIntoView({ behavior: "smooth" });
@@ -280,7 +293,7 @@ function buildProposals() {
 
 // ---------- slide decks (overview + analysis) ----------
 // Arrow keys, Page Up/Down (presentation clickers) and the buttons move between slides.
-// Keys go to whichever deck is most visible on screen (or the one in full screen).
+// Keys go to whichever deck is most visible on screen.
 const decks = [...document.querySelectorAll(".deck")].map((el, di) => {
   const track = el.querySelector(".deck-track"), slides = [...track.children];
   const name = di === 0 ? "Overview" : "Analysis";
@@ -288,8 +301,7 @@ const decks = [...document.querySelectorAll(".deck")].map((el, di) => {
   el.insertAdjacentHTML("beforeend", `<div class="deck-ui"><span class="label">${name}</span>
     <div class="deck-dots">${slides.map(() => "<i></i>").join("")}</div>
     <button class="prev" aria-label="Previous slide">‹</button><span class="count"></span>
-    <button class="next" aria-label="Next slide">›</button>
-    <button class="fs" aria-label="Full screen" title="Full screen (F)">⤢</button></div>`);
+    <button class="next" aria-label="Next slide">›</button></div>`);
   const ui = el.querySelector(".deck-ui"), dots = [...ui.querySelectorAll(".deck-dots i")];
   const d = { el, i: 0, n: slides.length,
     go(k) {
@@ -302,7 +314,6 @@ const decks = [...document.querySelectorAll(".deck")].map((el, di) => {
     } };
   ui.querySelector(".prev").onclick = () => d.go(d.i - 1);
   ui.querySelector(".next").onclick = () => d.go(d.i + 1);
-  ui.querySelector(".fs").onclick = () => document.fullscreenElement ? document.exitFullscreen() : el.requestFullscreen();
   dots.forEach((x, j) => (x.onclick = () => d.go(j)));
   d.go(0);
   return d;
@@ -312,11 +323,9 @@ const io = new IntersectionObserver(es => es.forEach(e => visible.set(e.target, 
 decks.forEach(d => io.observe(d.el));
 document.addEventListener("keydown", e => {
   if (/input|textarea|select/i.test(e.target.tagName)) return;
-  const fs = decks.find(d => d.el === document.fullscreenElement);
-  const d = fs || decks.slice().sort((a, b) => (visible.get(b.el) || 0) - (visible.get(a.el) || 0))[0];
-  if (!d || (!fs && (visible.get(d.el) || 0) < 0.5)) return;      // only when a deck is mostly on screen
+  const d = decks.slice().sort((a, b) => (visible.get(b.el) || 0) - (visible.get(a.el) || 0))[0];
+  if (!d || (visible.get(d.el) || 0) < 0.5) return;      // only when a deck is mostly on screen
   const fwd = ["ArrowRight", "PageDown", " "].includes(e.key), back = ["ArrowLeft", "PageUp"].includes(e.key);
   if (fwd && d.i < d.n - 1) { d.go(d.i + 1); e.preventDefault(); }
   else if (back && d.i > 0) { d.go(d.i - 1); e.preventDefault(); }
-  else if (e.key.toLowerCase() === "f") { d.el.requestFullscreen(); }
 });
