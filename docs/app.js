@@ -171,6 +171,7 @@ function readout(p) {
   <dt>Need − coverage gap</dt><dd style="color:${p.gap > 0.15 ? RED : "inherit"}">${(+p.gap).toFixed(2)}</dd></dl>`;
 }
 function flyToNTA(nta) {
+  if (document.fullscreenElement) document.exitFullscreen();
   const fs = tracts.features.filter(f => f.properties.ntaname === nta);
   if (!fs.length) return;
   document.getElementById("map").scrollIntoView({ behavior: "smooth" });
@@ -283,6 +284,7 @@ function buildProposals() {
   // clicking a site shows it on the map, with the high-FVI outline on
   document.querySelectorAll("#propList .maplink").forEach(el => (el.onclick = e => {
     e.preventDefault();
+    if (document.fullscreenElement) document.exitFullscreen();
     tgProp.checked = true; ["prop", "prop-label"].forEach(id => map.setLayoutProperty(id, "visibility", "visible"));
     tgHV.checked = true; ["tract-hv-glow", "tract-hv"].forEach(id => map.setLayoutProperty(id, "visibility", "visible"));
     document.getElementById("map").scrollIntoView({ behavior: "smooth" });
@@ -296,15 +298,20 @@ function buildProposals() {
 
 // ---------- slide decks (overview + analysis) ----------
 // Arrow keys, Page Up/Down (presentation clickers) and the buttons move between slides.
-// Keys go to whichever deck is most visible on screen.
+// Keys go to the deck in full screen, or else whichever deck is most visible. F toggles full screen.
 const decks = [...document.querySelectorAll(".deck")].map((el, di) => {
   const track = el.querySelector(".deck-track"), slides = [...track.children];
   const name = di === 0 ? "Overview" : "Analysis";
   el.tabIndex = 0;
+  const view = document.createElement("div");
+  view.className = "deck-view";
+  el.insertBefore(view, track);
+  view.appendChild(track);
   el.insertAdjacentHTML("beforeend", `<div class="deck-ui"><span class="label">${name}</span>
     <div class="deck-dots">${slides.map(() => "<i></i>").join("")}</div>
     <button class="prev" aria-label="Previous slide">‹</button><span class="count"></span>
-    <button class="next" aria-label="Next slide">›</button></div>`);
+    <button class="next" aria-label="Next slide">›</button>
+    <button class="fs" aria-label="Full screen" title="Full screen (F)">⤢</button></div>`);
   const ui = el.querySelector(".deck-ui"), dots = [...ui.querySelectorAll(".deck-dots i")];
   const d = { el, i: 0, n: slides.length,
     go(k) {
@@ -317,6 +324,7 @@ const decks = [...document.querySelectorAll(".deck")].map((el, di) => {
     } };
   ui.querySelector(".prev").onclick = () => d.go(d.i - 1);
   ui.querySelector(".next").onclick = () => d.go(d.i + 1);
+  ui.querySelector(".fs").onclick = () => document.fullscreenElement ? document.exitFullscreen() : el.requestFullscreen();
   dots.forEach((x, j) => (x.onclick = () => d.go(j)));
   d.go(0);
   return d;
@@ -326,9 +334,11 @@ const io = new IntersectionObserver(es => es.forEach(e => visible.set(e.target, 
 decks.forEach(d => io.observe(d.el));
 document.addEventListener("keydown", e => {
   if (/input|textarea|select/i.test(e.target.tagName)) return;
-  const d = decks.slice().sort((a, b) => (visible.get(b.el) || 0) - (visible.get(a.el) || 0))[0];
-  if (!d || (visible.get(d.el) || 0) < 0.5) return;      // only when a deck is mostly on screen
+  const fs = decks.find(x => x.el === document.fullscreenElement);
+  const d = fs || decks.slice().sort((a, b) => (visible.get(b.el) || 0) - (visible.get(a.el) || 0))[0];
+  if (!d || (!fs && (visible.get(d.el) || 0) < 0.5)) return;      // only when a deck is mostly on screen
   const fwd = ["ArrowRight", "PageDown", " "].includes(e.key), back = ["ArrowLeft", "PageUp"].includes(e.key);
   if (fwd && d.i < d.n - 1) { d.go(d.i + 1); e.preventDefault(); }
   else if (back && d.i > 0) { d.go(d.i - 1); e.preventDefault(); }
+  else if (e.key.toLowerCase() === "f" && !e.metaKey && !e.ctrlKey) { fs ? document.exitFullscreen() : d.el.requestFullscreen(); }
 });
