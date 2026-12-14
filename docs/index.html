@@ -30,39 +30,41 @@
 
     <div class="slide">
       <h2>Introduction</h2>
-      <div class="two">
-        <div>
-          <p>Our project investigates the efficacy of recent city interventions in helping vulnerable communities respond to flood events.</p>
-          <p>When flooding occurs in New York City, the challenge is not only where the water goes, but also whether residents can reach a safe place.
-            People living in flood-prone neighborhoods may face different barriers to evacuation, depending on their income, housing conditions, and mobility.</p>
-          <p>Our project examines this issue through the location of New York City Emergency Management, or NYCEM, evacuation centers.
-            We ask a simple question: are these centers located close to the communities that may need them most?</p>
-          <p>By comparing flood vulnerability, socioeconomic conditions, and the spatial coverage of evacuation centers, we aim to identify potential gaps
-            in emergency resources, and to highlight areas that may deserve closer attention in emergency planning.</p>
+      <div class="intro-grid">
+        <div class="intro-text">
+          <p>Our project examines how effectively NYC's emergency infrastructure protects vulnerable communities during floods.</p>
+          <p>The challenge is not only where water goes, but whether residents facing <b>income, housing, and mobility barriers</b> can reach safety.</p>
+          <div class="ibox blue"><span class="lbl">Core research question</span>
+            <p class="qtext">Are NYCEM evacuation centers actually accessible to the communities that need them most?</p></div>
+          <div class="ibox"><span class="lbl">Spatial overlay approach</span>
+            <p>Comparing flood risk, socioeconomic vulnerability, and shelter proximity to expose coverage gaps.</p></div>
         </div>
-        <figure class="photo">
-          <img src="img/first_street_flood_risk.png" alt="Map of the New York region dotted with blue points showing flood risk, densest along the coast of New York City, Long Island and New Jersey">
-          <figcaption>Flood risk across the New York region. Map: First Street.</figcaption>
-        </figure>
+        <div class="intro-pics">
+          <figure class="ibox pic"><img src="img/intro_street_flooding.png" alt="A flooded New York City street, with a person walking a bike through the water">
+            <figcaption><b>On the ground:</b> Mobility barriers during NYC street flooding.</figcaption></figure>
+          <figure class="ibox pic"><img src="img/first_street_flood_risk.png" alt="Map of the New York region dotted with blue points showing flood risk, densest along the coast">
+            <figcaption><b class="lbl-in">Regional scale:</b> Flood risk across the New York region (Map: First Street).</figcaption></figure>
+        </div>
       </div>
     </div>
 
     <div class="slide">
       <h2>Background</h2>
-      <div class="grid2">
-        <div><h3>Flooding is getting worse</h3>
-          <p>New Yorkers have already seen how quickly heavy rain can turn familiar streets into dangerous places. In September 2021, the remnants of
-            Hurricane Ida caused severe flash flooding, killing 13 people in the city, including 11 in flooded basement apartments. Heavier precipitation
-            and rising sea levels are expected to worsen flooding, in both inland and coastal neighborhoods.</p></div>
-        <div><h3>Where evacuees go</h3>
-          <p>When a coastal storm approaches, leaving home is only the first step. Residents also need somewhere safe to go. For those who cannot stay with
-            friends or family, the city can activate designated evacuation centers, which receive evacuees and connect them with appropriate shelters.</p></div>
-        <div><h3>Who runs the system</h3>
-          <p>New York City Emergency Management (NYCEM) coordinates emergency planning and response across city agencies and community partners: helping
-            residents prepare, communicating emergency information, and bringing organizations together when a disaster occurs. Evacuation centers are one part of this system.</p></div>
-        <div><h3>Need is not evenly distributed</h3>
-          <p>Low income, housing cost burden, disability, and language isolation are among the factors the city considers when assessing flood vulnerability.
-            So counting evacuation centers is only a starting point. Whether more vulnerable neighborhoods face gaps in coverage is the question our analysis investigates.</p></div>
+      <div class="bg-grid">
+        <div class="ibox hero">
+          <img src="img/ida_flooding.png" alt="Firefighters working beside a car in deep floodwater at night during Hurricane Ida">
+          <span class="lbl">Illustrative case · Hurricane Ida (2021)</span>
+          <p class="bignum">13 Deaths</p>
+          <p>One example of severe flash flooding; rising seas threaten both coastal and inland NYC.</p>
+        </div>
+        <div class="bg-rows">
+          <div class="ibox row"><span class="num">01</span><div><h3>Where evacuees go</h3>
+            <p>Evacuation centers receive residents during a storm and connect them with shelters.</p></div></div>
+          <div class="ibox row"><span class="num">02</span><div><h3>Who runs the system</h3>
+            <p>NYCEM coordinates city agencies and community partners during emergencies.</p></div></div>
+          <div class="ibox row pink"><span class="num">03</span><div><h3>Need is not evenly distributed</h3>
+            <p>Income, housing burden, and disability create unequal evacuation gaps.</p></div></div>
+        </div>
       </div>
     </div>
 
@@ -163,9 +165,9 @@
       <h2>Where are the flood-vulnerable neighborhoods?</h2>
       <div class="two">
         <div>
-          <p>The city's <b>Flood Vulnerability Index</b> combines flood <i>exposure</i> (storm surge and tidal flooding) with <i>social susceptibility</i>
+          <p>The city's Flood Vulnerability Index combines flood <i>exposure</i> (storm surge and tidal flooding) with <i>social susceptibility</i>
             (income, age, disability, language, tenure). Using the 2050s scenario, <span data-k="n_exposed"></span> tracts have residential exposure.</p>
-          <p>Our focus is the <b>High FVI</b> tracts, classes 4–5: <span data-k="n_hv"></span> tracts and <span data-k="pop_hv"></span> residents, concentrated in southern Brooklyn,
+          <p>Our focus is the High FVI tracts, classes 4–5: <span data-k="n_hv"></span> tracts and <span data-k="pop_hv"></span> residents, concentrated in southern Brooklyn,
             the Rockaways and Jamaica Bay, East Harlem and the Lower East Side, the Bronx shore, and Staten Island's east shore.</p>
         </div>
         <figure><figcaption>High-FVI residents by borough, and how many are within 1 mile of a center</figcaption><div id="chartBoro" class="chart"></div></figure>
@@ -176,9 +178,9 @@
       <h2>Do evacuation centers sit where vulnerability is highest?</h2>
       <div class="two">
         <div>
-          <p><b>No. The gap is large.</b> Only <span class="hl" data-k="cov_hv"></span> of High-FVI residents live within a mile of an evacuation center,
-            compared with <span class="hl2" data-k="cov_none"></span> of residents with no flood exposure.</p>
-          <p>In Brooklyn, home to the most High-FVI residents, only <span class="hl" data-k="cov_bk"></span> are within a mile.</p>
+          <p>No. The gap is large. Only <span data-k="cov_hv"></span> of High-FVI residents live within a mile of an evacuation center,
+            compared with <span data-k="cov_none"></span> of residents with no flood exposure.</p>
+          <p>In Brooklyn, home to the most High-FVI residents, only <span data-k="cov_bk"></span> are within a mile.</p>
         </div>
         <figure><figcaption>% of residents within 1 mile of an evacuation center</figcaption><div id="chartCoverage" class="chart"></div></figure>
       </div>
@@ -197,12 +199,12 @@
       <h2>Are low-income and rent-burdened households further disadvantaged?</h2>
       <div class="two">
         <div>
-          <p><b>Not on proximity alone.</b> Distance to a center is correlated with flood vulnerability (r = <span data-k="r_fvi"></span>) but not with income
+          <p>Not on proximity alone. Distance to a center is correlated with flood vulnerability (r = <span data-k="r_fvi"></span>) but not with income
             (r = <span data-k="r_inc"></span>) or rent burden (r = <span data-k="r_rent"></span>). Lowest-income tracts are actually closer (<span data-k="cov_q1"></span> within a mile,
             compared with <span data-k="cov_q4"></span> for the highest-income), because most centers are schools in dense neighborhoods.</p>
-          <p>The disadvantage comes from <b>flood exposure</b>, and it compounds where needs overlap. In High-FVI tracts with below-median income, only
-            <span class="hl" data-k="cov_hvlow"></span> are within a mile, and <span data-k="car_hvlow"></span> of households have no car (<span data-k="car_all"></span> citywide).
-            With above-median rent burden, only <span class="hl" data-k="cov_hvrb"></span> are within a mile.</p>
+          <p>The disadvantage comes from flood exposure, and it compounds where needs overlap. In High-FVI tracts with below-median income, only
+            <span data-k="cov_hvlow"></span> are within a mile, and <span data-k="car_hvlow"></span> of households have no car (<span data-k="car_all"></span> citywide).
+            With above-median rent burden, only <span data-k="cov_hvrb"></span> are within a mile.</p>
         </div>
         <figure><figcaption>Flood-exposed tracts: distance to nearest center vs. median income</figcaption><div id="chartScatter" class="chart"></div></figure>
       </div>
@@ -210,13 +212,13 @@
 
     <div class="slide">
       <h2>Coverage by group</h2>
-      <div class="tablewrap"><table id="cmpTable"></table></div>
+      <div class="tablewrap"><table class="docs" id="cmpTable"></table></div>
     </div>
 
     <div class="slide">
       <h2>Case studies: the largest need-coverage gaps</h2>
       <p>Flood-exposed neighborhoods ranked by gap (need = FVI + low income + rent burden; coverage = proximity to a center). Top neighborhood in each of the three highest-gap boroughs.</p>
-      <div class="cards" id="caseCards"></div>
+      <div class="plaincards" id="caseCards"></div>
     </div>
 
     <div class="slide">
@@ -225,26 +227,22 @@
         <div>
           <p>We tested where five new centers would help most. Following NYCEM's rule, each one could only go on dry land, outside the evacuation zones.
             We placed them one at a time, each in the spot that would bring the most high-FVI residents not already near a center within a mile.</p>
-          <p>Together, the five new centers would raise coverage from <span class="hl" data-k="site_before"></span> to <span class="hl2" data-k="site_after"></span>.</p>
+          <p>Together, the five new centers would raise coverage from <span data-k="site_before"></span> to <span data-k="site_after"></span>.</p>
           <p>But there is a limit. Even if the city put a center at every dry site it could, coverage would top out at <span data-k="site_max"></span>.</p>
         </div>
-        <ol class="proposals" id="propList"></ol>
+        <ol class="sitelist" id="propList"></ol>
       </div>
     </div>
 
-    <div class="slide center">
-      <div class="callout">
-        <div class="stat"><div class="v red" data-k="unreachable"></div>
-          <div class="l">of high flood-vulnerability residents live too deep in the evacuation zones for any new center to be within 1 mile</div></div>
-        <div>
-        <p>Most of these residents live along southern Brooklyn's shore (Sheepshead Bay, Coney Island, Canarsie) and in the Rockaways around Jamaica Bay.
+    <div class="slide">
+      <h2>The limit of new centers</h2>
+      <p class="bigline"><span data-k="unreachable"></span> of high flood-vulnerability residents live too deep in the evacuation zones for any new center to be within 1 mile.</p>
+      <p>Most of these residents live along southern Brooklyn's shore (Sheepshead Bay, Coney Island, Canarsie) and in the Rockaways around Jamaica Bay.
           All three of our case studies are among them: <a class="maplink" data-nta="Brighton Beach">Brighton Beach</a>,
           <a class="maplink" data-nta="Rockaway Beach-Arverne-Edgemere">Rockaway Beach–Arverne–Edgemere</a> and
           <a class="maplink" data-nta="Throgs Neck-Schuylerville">Throgs Neck–Schuylerville</a>.</p>
-        <p>For them, the gap can't be closed with buildings. <b>Transportation</b> has to do it: evacuation buses, paratransit, and pre-registration
+      <p>For them, the gap can't be closed with buildings. Transportation has to do it: evacuation buses, paratransit, and pre-registration
           for people who will need help getting out.</p>
-        </div>
-      </div>
     </div>
 
     <div class="slide">

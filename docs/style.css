@@ -200,3 +200,55 @@ figure.photo figcaption{font-size:.82rem;font-weight:400;color:var(--muted);marg
 /* gap score slide: same colors as the map's gap layer (pink = under-covered, green = well covered) */
 .slide .c-gap{color:#e0157f}
 .slide .c-cov{color:#00965a}
+
+/* analysis slides: plain tables like Google Docs */
+.slide table.docs{width:100%;border-collapse:collapse;font-size:1.05cqw}
+.slide table.docs th,.slide table.docs td{border:1px solid #444;padding:.5cqw .7cqw;text-align:left;font-weight:400;
+  color:var(--ink);background:none;font-variant-numeric:tabular-nums;vertical-align:top;line-height:1.35;font-family:var(--sans)}
+.slide table.docs .maplink{text-decoration-color:var(--ink2)}
+.slide .casenotes{margin-top:1.4cqw;font-size:1.1cqw;color:var(--ink2)}
+.slide .casenotes p{margin:0 0 .7cqw}
+.slide .bigline{font-size:2cqw;line-height:1.45;margin-bottom:2cqw;max-width:85cqw}
+.slide .maplink{text-decoration-color:var(--ink2)}
+.slide .maplink:hover{color:var(--ink)}
+
+/* case studies: simple cards */
+.slide .plaincards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6cqw;margin-top:1cqw}
+.slide .pcard{border:1px solid #c4c4c4;border-radius:4px;padding:1.4cqw 1.6cqw;font-size:1.05cqw;background:#fff}
+.slide .pcard h3{font-size:1.4cqw;font-weight:500;margin:0 0 .2cqw}
+.slide .pcard .meta{color:var(--ink2);margin:0 0 .8cqw}
+.slide .pcard p{margin:0 0 .8cqw;color:var(--ink2)}
+.slide .pcard dl{display:grid;grid-template-columns:auto 1fr;gap:.3cqw 1.2cqw;margin:0 0 .9cqw}
+.slide .pcard dt{color:var(--ink2)} .slide .pcard dd{margin:0;text-align:left;font-variant-numeric:tabular-nums}
+/* new sites: simple numbered list */
+.slide ol.sitelist{margin:0;padding-left:2cqw;font-size:1.25cqw}
+.slide ol.sitelist li{padding:.6cqw 0 .6cqw .3cqw;border-bottom:1px solid #e0e0e0}
+.slide ol.sitelist .detail{display:block;color:var(--ink2);font-size:1.05cqw;margin-top:.15cqw}
+
+/* intro + background slides (teammate's redesign) */
+.slide .ibox{background:#f6f6f3;border-radius:10px;padding:1.4cqw 1.6cqw;margin:0}
+.slide .ibox.blue{background:#edf4ff}
+.slide .ibox.pink{background:#fff0f6}
+.slide .lbl{display:block;font-size:.95cqw;font-weight:600;color:#1f6fd1;margin-bottom:.4cqw}
+.slide .intro-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:3cqw;flex:1;align-items:center}
+.slide .intro-text p{font-size:1.4cqw;margin:0 0 1.3cqw}
+.slide .intro-text .ibox{margin-bottom:1.4cqw}
+.slide .intro-text .ibox p{margin:0;font-size:1.3cqw;color:var(--ink2)}
+.slide .intro-text .qtext{font-size:1.65cqw !important;font-weight:600;color:var(--ink) !important;line-height:1.35}
+.slide .intro-pics{display:flex;flex-direction:column;gap:1.6cqw}
+.slide .ibox.pic{padding:1.2cqw}
+.slide .ibox.pic img{width:100%;height:13.5cqw;object-fit:cover;border-radius:6px;display:block}
+.slide .ibox.pic figcaption{font-size:.95cqw;color:var(--ink2);margin:.8cqw 0 0;font-weight:400}
+.slide .ibox.pic figcaption b{color:var(--ink)}
+.slide .ibox.pic figcaption .lbl-in{color:#1f6fd1}
+.slide .bg-grid{display:grid;grid-template-columns:0.8fr 1.2fr;gap:2.6cqw;flex:1;align-items:center}
+.slide .ibox.hero{padding:1.8cqw}
+.slide .ibox.hero img{width:100%;height:15cqw;object-fit:cover;border-radius:6px;display:block;margin-bottom:1.4cqw}
+.slide .bignum{font-size:3.4cqw;font-weight:300;color:#1f6fd1;margin:.2cqw 0 .6cqw;line-height:1.1}
+.slide .ibox.hero p:last-child{font-size:1.2cqw;color:var(--ink2);margin:0}
+.slide .bg-rows{display:flex;flex-direction:column;gap:1.6cqw}
+.slide .ibox.row{display:flex;gap:1.8cqw;align-items:center;padding:1.6cqw 2cqw}
+.slide .ibox.row .num{font-size:2.4cqw;font-weight:300;color:#1f6fd1;min-width:3cqw}
+.slide .ibox.row.pink .num{color:#e0157f}
+.slide .ibox.row h3{font-size:1.35cqw;font-weight:600;margin:0 0 .3cqw}
+.slide .ibox.row p{font-size:1.15cqw;color:var(--ink2);margin:0}

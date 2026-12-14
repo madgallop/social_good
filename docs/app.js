@@ -241,24 +241,26 @@ function buildTable() {
   const f = (k, v) => k === "group" ? v : k === "pop" || k === "tracts" ? fmtInt(v) : k === "median_income" ? fmtUsd(v)
                    : k === "median_mi_to_center" ? (+v).toFixed(2) : (+v).toFixed(1);
   document.getElementById("cmpTable").innerHTML = `<thead><tr>${cols.map(c => `<th>${c[1]}</th>`).join("")}</tr></thead><tbody>${
-    S.comparison.map(r => `<tr class="${r.group.startsWith("High FVI") ? "key" : ""}">${cols.map(([k]) => `<td>${f(k, r[k])}</td>`).join("")}</tr>`).join("")}</tbody>`;
+    S.comparison.map(r => `<tr>${cols.map(([k]) => `<td>${f(k, r[k])}</td>`).join("")}</tr>`).join("")}</tbody>`;
 }
 function buildCases() {
   // short context per case study (update if the top cases change after a rerun)
   const blurb = {
     "Brighton Beach": "A zone-1 neighborhood on the Coney Island shore with the highest FVI class. Many residents are older adults, and most households have no car. The nearest center is nearly 3 miles inland.",
     "Rockaway Beach-Arverne-Edgemere": "A zone-1 peninsula that was devastated by Sandy, with some of the highest FVI scores in the city. The nearest center is across Jamaica Bay, more than 7 miles away.",
-    "Throgs Neck-Schuylerville": "A Bronx waterfront neighborhood in zones 1–2. Incomes are higher and most households own cars, so its gap comes mainly from distance and rent burden rather than poverty.",
+    "Throgs Neck-Schuylerville": "A waterfront neighborhood on the Bronx shore. Incomes are higher and most households own cars, so its gap comes mainly from distance and rent burden rather than poverty.",
     "Spring Creek-Starrett City": "Starrett City is one of the largest subsidized housing complexes in the US. It sits on Jamaica Bay in zone 2, and its residents are mostly low-income.",
     "East Harlem (South)": "Waterfront public housing in zone 1, with very high poverty rates.",
   };
-  document.getElementById("caseCards").innerHTML = S.cases.map(c => `<div class="card" data-nta="${c.ntaname}">
-    <div class="type">${c.boroname} · evac zone ${c.zone ?? "–"}</div><h3>${c.ntaname}</h3>
-    <p style="font-size:.88rem;color:var(--ink2)">${blurb[c.ntaname] || ""}</p>
-    <dl><dt>Residents</dt><dd>${fmtInt(c.pop)}</dd><dt>Mean FVI (2050s)</dt><dd>${c.fvi.toFixed(1)}</dd><dt>Median income</dt><dd>${fmtUsd(c.inc)}</dd>
-    <dt>${S.rent_short}</dt><dd>${fmtPct(c.rent)}</dd><dt>Median mi to center</dt><dd>${c.mi.toFixed(1)}</dd>
-    <dt>Gap score</dt><dd style="color:${RED}">${c.gap.toFixed(2)}</dd></dl><div class="go">Show on map</div></div>`).join("");
-  document.querySelectorAll(".card").forEach(el => (el.onclick = () => flyToNTA(el.dataset.nta)));
+  document.getElementById("caseCards").innerHTML = S.cases.map(c => `<div class="pcard">
+    <h3>${c.ntaname}</h3>
+    <p class="meta">${c.boroname}, evacuation zone ${c.zone ?? "–"}</p>
+    <p>${blurb[c.ntaname] || ""}</p>
+    <dl><dt>Residents</dt><dd>${fmtInt(c.pop)}</dd><dt>Mean FVI (2050s)</dt><dd>${c.fvi.toFixed(1)}</dd>
+    <dt>Median income</dt><dd>${fmtUsd(c.inc)}</dd><dt>${S.rent_short}</dt><dd>${fmtPct(c.rent)}</dd>
+    <dt>Median miles to a center</dt><dd>${c.mi.toFixed(1)}</dd><dt>Gap score</dt><dd>${c.gap.toFixed(2)}</dd></dl>
+    <a class="maplink" data-nta="${c.ntaname}">Show on map</a></div>`).join("");
+  document.querySelectorAll("#caseCards .maplink").forEach(el => (el.onclick = e => { e.preventDefault(); flyToNTA(el.dataset.nta); }));
 }
 // named neighborhoods in the slide text jump to the map
 document.querySelectorAll(".maplink").forEach(el => (el.onclick = e => { e.preventDefault(); flyToNTA(el.dataset.nta); }));
@@ -275,16 +277,17 @@ function buildGapExamples() {
     <tr><td>Gap = need − coverage</td><td class="c-gap">${sg(hi.gap)}</td><td class="c-cov">${sg(lo.gap)}</td></tr></tbody>`;
 }
 function buildProposals() {
-  document.getElementById("propList").innerHTML = S.proposals.map(p => `<li data-nta="${p.nta}"><span class="r">${p.rank}</span>
-    <span><span class="n">near ${p.nta}</span><br><span class="b">${p.boro} · reaches ${p.tracts_covered} High-FVI tracts</span></span>
-    <span class="p">+${fmtInt(p.new_pop_covered)}<br><span class="b">residents</span></span></li>`).join("");
-  document.querySelectorAll(".proposals li").forEach(el => (el.onclick = () => {
+  document.getElementById("propList").innerHTML = S.proposals.map(p => `<li>
+    <a class="maplink" data-rank="${p.rank}">near ${p.nta}</a>, ${p.boro}
+    <span class="detail">reaches ${p.tracts_covered} high-FVI tracts, ${fmtInt(p.new_pop_covered)} residents newly covered</span></li>`).join("");
+  // clicking a site shows it on the map, with the high-FVI outline on
+  document.querySelectorAll("#propList .maplink").forEach(el => (el.onclick = e => {
+    e.preventDefault();
     tgProp.checked = true; ["prop", "prop-label"].forEach(id => map.setLayoutProperty(id, "visibility", "visible"));
     tgHV.checked = true; ["tract-hv-glow", "tract-hv"].forEach(id => map.setLayoutProperty(id, "visibility", "visible"));
     document.getElementById("map").scrollIntoView({ behavior: "smooth" });
-    const f = S.proposals.find(p => p.nta === el.dataset.nta);
     setTimeout(() => {
-      const feat = window._prop.features.find(x => x.properties.rank === f.rank);
+      const feat = window._prop.features.find(x => x.properties.rank === +el.dataset.rank);
       if (feat) map.flyTo({ center: feat.geometry.coordinates, zoom: 12.5 });
     }, 450);
   }));
