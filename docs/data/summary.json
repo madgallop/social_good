@@ -1,0 +1,289 @@
+{
+ "n_tracts": 2228,
+ "n_centers": 60,
+ "pop": 8483293,
+ "rent_var": "pct_rent_burdened",
+ "rent_label": "rent-burdened households (\u226530% of income on rent)",
+ "rent_short": "Rent-burdened",
+ "comparison": [
+  {
+   "group": "All NYC tracts",
+   "tracts": 2228,
+   "pop": 8483293,
+   "pct_pop_within_1mi": 57.8,
+   "median_mi_to_center": 0.91,
+   "pct_tracts_over_2mi": 12.2,
+   "median_income": 82692,
+   "pct_rent": 50.1,
+   "pct_no_vehicle": 52.8
+  },
+  {
+   "group": "High FVI (classes 4\u20135)",
+   "tracts": 219,
+   "pop": 898193,
+   "pct_pop_within_1mi": 16.3,
+   "median_mi_to_center": 2.26,
+   "pct_tracts_over_2mi": 57.5,
+   "median_income": 75679,
+   "pct_rent": 52.1,
+   "pct_no_vehicle": 47.9
+  },
+  {
+   "group": "Any flood exposure (FVI 1\u20135)",
+   "tracts": 516,
+   "pop": 2192875,
+   "pct_pop_within_1mi": 28.8,
+   "median_mi_to_center": 1.55,
+   "pct_tracts_over_2mi": 34.3,
+   "median_income": 89432,
+   "pct_rent": 49.4,
+   "pct_no_vehicle": 50.6
+  },
+  {
+   "group": "No flood exposure (FVI 0)",
+   "tracts": 1712,
+   "pop": 6290418,
+   "pct_pop_within_1mi": 68.0,
+   "median_mi_to_center": 0.78,
+   "pct_tracts_over_2mi": 5.5,
+   "median_income": 82083,
+   "pct_rent": 50.4,
+   "pct_no_vehicle": 53.6
+  },
+  {
+   "group": "Lowest-income 25%",
+   "tracts": 550,
+   "pop": 2409985,
+   "pct_pop_within_1mi": 64.9,
+   "median_mi_to_center": 0.77,
+   "pct_tracts_over_2mi": 7.1,
+   "median_income": 45285,
+   "pct_rent": 56.9,
+   "pct_no_vehicle": 68.2
+  },
+  {
+   "group": "Highest-income 25%",
+   "tracts": 550,
+   "pop": 2138659,
+   "pct_pop_within_1mi": 52.9,
+   "median_mi_to_center": 0.99,
+   "pct_tracts_over_2mi": 15.3,
+   "median_income": 136212,
+   "pct_rent": 40.5,
+   "pct_no_vehicle": 51.1
+  },
+  {
+   "group": "Most rent-burdened 25%",
+   "tracts": 555,
+   "pop": 2036745,
+   "pct_pop_within_1mi": 57.0,
+   "median_mi_to_center": 0.94,
+   "pct_tracts_over_2mi": 15.3,
+   "median_income": 66782,
+   "pct_rent": 67.0,
+   "pct_no_vehicle": 50.3
+  },
+  {
+   "group": "Least rent-burdened 25%",
+   "tracts": 555,
+   "pop": 2048115,
+   "pct_pop_within_1mi": 55.5,
+   "median_mi_to_center": 0.96,
+   "pct_tracts_over_2mi": 11.9,
+   "median_income": 113816,
+   "pct_rent": 32.9,
+   "pct_no_vehicle": 50.8
+  },
+  {
+   "group": "High FVI + below-median income",
+   "tracts": 128,
+   "pop": 552705,
+   "pct_pop_within_1mi": 20.7,
+   "median_mi_to_center": 2.07,
+   "pct_tracts_over_2mi": 52.3,
+   "median_income": 56837,
+   "pct_rent": 55.0,
+   "pct_no_vehicle": 58.1
+  },
+  {
+   "group": "High FVI + above-median rent-burdened",
+   "tracts": 129,
+   "pop": 550546,
+   "pct_pop_within_1mi": 15.8,
+   "median_mi_to_center": 2.34,
+   "pct_tracts_over_2mi": 59.7,
+   "median_income": 68723,
+   "pct_rent": 60.0,
+   "pct_no_vehicle": 46.7
+  },
+  {
+   "group": "In evacuation zones 1\u20136",
+   "tracts": 870,
+   "pop": 3272653,
+   "pct_pop_within_1mi": 35.9,
+   "median_mi_to_center": 1.32,
+   "pct_tracts_over_2mi": 25.7,
+   "median_income": 79634,
+   "pct_rent": 50.2,
+   "pct_no_vehicle": 52.9
+  }
+ ],
+ "corr": {
+  "income": 0.028,
+  "rent": 0.007,
+  "fvi": 0.503
+ },
+ "corr_exposed": {
+  "income": -0.093,
+  "rent": 0.051
+ },
+ "sensitivity": {
+  "fvi_cur_high_pct_within_1mi": 16.3,
+  "fvi80_high_pct_within_1mi": 17.1
+ },
+ "gap_examples": [
+  {
+   "nta": "Brighton Beach",
+   "boro": "Brooklyn",
+   "tract": "360.02",
+   "r_fvi": 0.99,
+   "r_lowinc": 0.96,
+   "r_rent": 0.92,
+   "need": 0.96,
+   "mi": 2.82,
+   "coverage": 0.04,
+   "gap": 0.91
+  },
+  {
+   "nta": "Park Slope",
+   "boro": "Brooklyn",
+   "tract": "155",
+   "r_fvi": 0.07,
+   "r_lowinc": 0.02,
+   "r_rent": 0.05,
+   "need": 0.04,
+   "mi": 0.08,
+   "coverage": 0.99,
+   "gap": -0.95
+  }
+ ],
+ "siting": {
+  "n_candidates": 1358,
+  "hv_pop": 898193,
+  "hv_pop_covered_now": 146092,
+  "hv_pop_covered_after": 291699,
+  "hv_pop_max_coverable": 398703
+ },
+ "hv_by_boro": [
+  {
+   "boroname": "Bronx",
+   "pop": 74825.0,
+   "mi": 1.84,
+   "pct_within_1mi": 22.9
+  },
+  {
+   "boroname": "Brooklyn",
+   "pop": 382434.0,
+   "mi": 2.45,
+   "pct_within_1mi": 1.9
+  },
+  {
+   "boroname": "Manhattan",
+   "pop": 185972.0,
+   "mi": 0.99,
+   "pct_within_1mi": 50.3
+  },
+  {
+   "boroname": "Queens",
+   "pop": 205862.0,
+   "mi": 4.26,
+   "pct_within_1mi": 12.8
+  },
+  {
+   "boroname": "Staten Island",
+   "pop": 49100.0,
+   "mi": 2.34,
+   "pct_within_1mi": 3.8
+  }
+ ],
+ "proposals": [
+  {
+   "rank": 1,
+   "GEOID": "36061016600",
+   "nta": "East Harlem (South)",
+   "boro": "Manhattan",
+   "new_pop_covered": 62734,
+   "tracts_covered": 10
+  },
+  {
+   "rank": 2,
+   "GEOID": "36047052300",
+   "nta": "Williamsburg",
+   "boro": "Brooklyn",
+   "new_pop_covered": 46553,
+   "tracts_covered": 8
+  },
+  {
+   "rank": 3,
+   "GEOID": "36047026800",
+   "nta": "Bensonhurst",
+   "boro": "Brooklyn",
+   "new_pop_covered": 13134,
+   "tracts_covered": 3
+  },
+  {
+   "rank": 4,
+   "GEOID": "36061013601",
+   "nta": "Upper East Side-Yorkville",
+   "boro": "Manhattan",
+   "new_pop_covered": 11642,
+   "tracts_covered": 4
+  },
+  {
+   "rank": 5,
+   "GEOID": "36081099701",
+   "nta": "Bay Terrace-Clearview",
+   "boro": "Queens",
+   "new_pop_covered": 11544,
+   "tracts_covered": 2
+  }
+ ],
+ "cases": [
+  {
+   "boroname": "Brooklyn",
+   "ntaname": "Brighton Beach",
+   "pop": 28327.0,
+   "tracts": 8,
+   "mi": 2.674,
+   "inc": 51538.5,
+   "rent": 0.635,
+   "fvi": 5.0,
+   "zone": 1.0,
+   "gap": 0.825
+  },
+  {
+   "boroname": "Queens",
+   "ntaname": "Rockaway Beach-Arverne-Edgemere",
+   "pop": 42621.0,
+   "tracts": 9,
+   "mi": 7.737,
+   "inc": 56800.0,
+   "rent": 0.531,
+   "fvi": 4.778,
+   "zone": 1.0,
+   "gap": 0.739
+  },
+  {
+   "boroname": "Bronx",
+   "ntaname": "Throgs Neck-Schuylerville",
+   "pop": 28683.0,
+   "tracts": 7,
+   "mi": 2.616,
+   "inc": 92567.0,
+   "rent": 0.53,
+   "fvi": 3.286,
+   "zone": 2.0,
+   "gap": 0.607
+  }
+ ]
+}
